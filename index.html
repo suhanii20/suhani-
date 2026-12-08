@@ -4,150 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Batik Fold Lab</title>
-<meta name="claude:search" content="An interactive batik crackle simulator: fold a virtual cloth, dip it in wax, unfold it and dye it to see endless wax-crack patterns. Users set fold lines, wax depth and brittleness, crack behaviour, dye colours and block-print motifs, then compare generated variations and save favourites. Indigo-dyed cloth on an off-white workbench with a deep indigo control panel. Also a tie-dye, wax resist or textile pattern generator.">
+<meta name="claude:search" content="An interactive batik crackle simulator laid out like an old pattern book: fold a virtual cloth, dip it in wax, unfold it and dye it to see endless wax-crack patterns. Users set fold lines, wax depth and brittleness, crack behaviour, dye colours and block-print motifs, then compare further impressions and keep favourites. Parchment page, vermilion and indigo ink, Garamond type and a knotwork ornament. Also a wax resist or textile pattern generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a quiet dyer's workbench; calm, tactile, made for trying things.
-   IDEA: the cloth itself is the page: fold, dip, crack, dye, as a process strip.
-   PICTURE: the generated cloth, large, with a fold diagram and a strip of sibling outcomes.
-   COLOUR and TYPE: indigo dominant, unbleached cotton ground, madder red accent (from the knotwork reference); Instrument Sans.
-   LAYOUT: cloth on the left, process controls in an indigo panel on the right; stacks cloth then controls on phones. */
+/* VOICE: a dyer's pattern book; unhurried, exact, archival.
+   IDEA: each cloth is a plate in a manuscript folio; settings read as a written specification.
+   PICTURE: the dyed cloth laid on the page inside a ruled frame, with a knotwork ornament as the mark.
+   COLOUR and TYPE: parchment ground, iron-gall ink, vermilion and indigo inks from the knotwork page; EB Garamond.
+   LAYOUT: masthead across, plate and margin notes on the left, specification column behind a double rule on the right. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#f6f5f1,#101320);--ink:light-dark(#191b24,#ecebe6);--soft:light-dark(#6b6c74,#a3a5b2);
-  --card:light-dark(#ffffff,#181c2c);--line:light-dark(#e2e0d8,#2a2f45);
-  --panel:#18203a;--panel2:#202a4a;--pink:#ecebe6;--pmute:#a8b0cc;--accent:#c24a33;--wax:#e5c25a}
+  --paper:light-dark(#f2e9d8,#1c1915);--bed:light-dark(#e8dcc4,#14120f);--ink:light-dark(#2b221b,#ece2cf);
+  --mute:light-dark(#7b6a57,#a89984);--rule:light-dark(#cdb998,#3d352b);--red:light-dark(#ad3f28,#d76a4f);--blue:light-dark(#2b3a76,#8f9fe0);
+  --field:light-dark(#fbf6ec,#24201b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-button,select,input{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:100vh}
-.stage{padding:clamp(18px,3vw,40px);display:flex;flex-direction:column;gap:22px}
-.head h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
-.head p{margin:8px 0 0;color:var(--soft);max-width:62ch}
-.steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--soft)}
-.steps span::after{content:" →";color:var(--accent)}.steps span:last-child::after{content:""}
-.cloth{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
-.wrap{position:relative;display:flex;justify-content:center;align-items:center;background:light-dark(#ebe8df,#0b0e18);border-radius:14px;padding:clamp(12px,2.5vw,28px);min-height:300px}
-.inner{position:relative;line-height:0;box-shadow:0 18px 40px -18px rgba(10,15,40,.45),0 2px 6px rgba(10,15,40,.12)}
-#main{display:block;max-width:100%;max-height:72vh;width:auto;height:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "EB Garamond",Garamond,"Iowan Old Style",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
+button,select,input,textarea{font:inherit;color:inherit}
+.sc{font-variant:small-caps;letter-spacing:.03em}
+.mast{display:flex;align-items:center;gap:22px;padding:28px max(4vw,18px) 22px;border-bottom:1px solid var(--rule);box-shadow:0 3px 0 -2px var(--rule)}
+.mast svg{width:64px;height:64px;flex:none}
+.mast h1{font-weight:500;font-size:clamp(34px,4.4vw,50px);line-height:1.02;margin:0;letter-spacing:-.005em}
+.mast .sub{margin:4px 0 0;font-style:italic;color:var(--mute);font-size:18px}
+.mast .intro{margin-left:auto;max-width:44ch;font-size:16px;color:var(--mute);border-left:1px solid var(--rule);padding-left:20px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px}
+.folio{padding:30px max(4vw,18px) 48px;display:flex;flex-direction:column;gap:34px}
+.plate-row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:32px;align-items:start}
+.plate{margin:0}
+.bed{position:relative;display:flex;justify-content:center;align-items:center;background:var(--bed);padding:clamp(18px,3vw,40px);outline:1px solid var(--rule);outline-offset:-8px;min-height:320px}
+.inner{position:relative;line-height:0;box-shadow:0 1px 0 rgba(40,25,10,.15),0 14px 30px -16px rgba(40,25,10,.55)}
+#main{display:block;max-width:100%;max-height:70vh;width:auto;height:auto}
 #over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-#busy{position:absolute;top:14px;right:14px;background:var(--panel);color:var(--pink);font-size:13px;padding:5px 10px;border-radius:99px;opacity:0;transition:opacity .2s}
-#busy.on{opacity:1}
-.side h3,.sec h3{font-size:15px;margin:0 0 8px}
-.side{display:flex;flex-direction:column;gap:14px}
-.diagram{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-#diag{width:100%;height:auto;display:block;max-height:280px;object-fit:contain}
-.legend{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.4}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.actions{display:flex;flex-wrap:wrap;gap:8px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
-.btn:hover{border-color:var(--soft)}
-.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn:focus-visible,.tab:focus-visible,select:focus-visible,input:focus-visible,.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.meta{font-size:14px;color:var(--soft);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.meta label{display:flex;gap:6px;align-items:center;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-.thumb{background:light-dark(#ebe8df,#0b0e18);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;position:relative}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;padding:12px 2px 0;font-size:15px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:10px}
+figcaption .pl{color:var(--red);font-style:italic;font-size:17px}
+figcaption #status{margin-left:auto;font-style:italic}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px}
+.chk input{width:16px;height:16px;accent-color:var(--red);margin:0}
+.margin{display:flex;flex-direction:column;gap:22px}
+.margin h3,.sec h2{font-weight:500;margin:0}
+.margin h3{font-size:17px;font-style:italic;color:var(--red);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:12px}
+#diag{width:100%;height:auto;display:block;max-height:300px;object-fit:contain;outline:1px solid var(--rule)}
+.legend{font-size:14px;color:var(--mute);margin-top:10px;line-height:1.45}
+.legend i{display:inline-block;width:14px;height:9px;margin-right:6px;vertical-align:0;background:#d9b65c;opacity:.75}
+.acts{display:flex;flex-direction:column;gap:8px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-variant:small-caps;letter-spacing:.03em;font-size:17px;text-align:left;border-radius:0}
+.btn:hover{background:var(--field)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--paper)}
+.btn.pri:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--red)!important;outline-offset:2px}
+.sec .row{display:flex;justify-content:space-between;align-items:end;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:16px}
+.sec h2{font-size:24px}
+.sec .row p{margin:0;color:var(--mute);font-style:italic;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.thumb{background:none;border:0;padding:0;cursor:pointer;position:relative;text-align:center;color:inherit}
+.thumb .f{background:var(--bed);padding:8px;outline:1px solid transparent;transition:outline-color .2s}
+.thumb:hover .f{outline-color:var(--red)}
 .thumb canvas,.thumb img{width:100%;height:150px;object-fit:contain;display:block}
-.thumb:hover{border-color:var(--accent)}
-.thumb .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:99px;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;line-height:1}
-.empty{color:var(--soft);font-size:14px}
-.sec .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
-/* panel */
-.panel{background:var(--panel);color:var(--pink);display:flex;flex-direction:column;max-height:100vh;position:sticky;top:0}
-.ptop{padding:18px 20px 10px}
-.ptop .r{display:flex;gap:8px}
-.ptop select{flex:1}
-.tabs{display:flex;overflow-x:auto;gap:4px;padding:6px 14px 0;border-bottom:1px solid #2c375e}
-.tab{flex:none;min-height:44px;padding:0 12px;border:0;background:none;color:var(--pmute);cursor:pointer;border-bottom:2px solid transparent;font-weight:500}
-.tab.on{color:#fff;border-color:var(--accent)}
-.pbody{overflow-y:auto;padding:16px 20px 28px;flex:1}
-.pane{display:none}.pane.on{display:block}
-.pane p.hint{font-size:13px;color:var(--pmute);margin:0 0 14px;line-height:1.45}
-.ctl{margin-bottom:14px}
-.ctl .lab{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;gap:8px}
-.ctl .lab b{font-weight:500;color:var(--pmute);white-space:nowrap}
-.ctl .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--pmute);margin-top:-2px}
-input[type=range]{width:100%;accent-color:var(--accent);height:28px}
-.panel select,.panel input[type=number],.panel textarea{width:100%;min-height:44px;background:var(--panel2);border:1px solid #34406b;border-radius:8px;padding:0 10px;font-size:16px;color:var(--pink)}
-.panel textarea{padding:8px 10px;min-height:80px;font:13px/1.4 ui-monospace,Menlo,monospace}
-.pbtn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3a4775;background:var(--panel2);color:var(--pink);cursor:pointer;font-weight:500}
-.pbtn:hover{border-color:var(--pmute)}
-.pbtn.sm{min-height:36px;padding:0 10px;font-size:14px}
-.prow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.item{background:var(--panel2);border-radius:10px;padding:12px;margin-bottom:10px;border:1px solid #2e3a64}
-.item .ih{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600;font-size:14px}
+.thumb .n{display:block;font-style:italic;color:var(--mute);font-size:15px;margin-top:6px}
+.thumb .x{position:absolute;top:4px;right:4px;width:30px;height:30px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;line-height:1;color:var(--ink)}
+.empty{color:var(--mute);font-style:italic;margin:0}
+/* specification column */
+.spec{border-left:1px solid var(--rule);box-shadow:inset 3px 0 0 -2px var(--rule);display:flex;flex-direction:column;max-height:100vh;position:sticky;top:0;background:var(--paper)}
+.stop{padding:22px 24px 6px}
+.stop h2{font-weight:500;font-size:22px;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 13px;padding:4px 24px 0;border-bottom:1px solid var(--rule)}
+.tab{min-height:42px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;border-bottom:2px solid transparent;font-variant:small-caps;letter-spacing:.02em;font-size:16px;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-color:var(--red)}
+.pbody{overflow-y:auto;padding:18px 24px 40px;flex:1}
+.hint{font-style:italic;color:var(--mute);font-size:15px;margin:0 0 18px;line-height:1.45}
+.ctl{margin-bottom:16px}
+.ctl .lab{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+.ctl .lab b{font-weight:400;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.ctl .ends{display:flex;justify-content:space-between;font-size:14px;font-style:italic;color:var(--mute);margin-top:-4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:1px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-6px;background:var(--paper);border:1.5px solid var(--red);transform:rotate(45deg)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:0;background:var(--paper);border:1.5px solid var(--red);transform:rotate(45deg)}
+.spec select,.spec input[type=number],.spec textarea{width:100%;min-height:44px;background:var(--field);border:1px solid var(--rule);border-radius:0;padding:0 34px 0 10px;font-size:17px;color:var(--ink)}
+.spec select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ad3f28' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.spec textarea{padding:8px 10px;min-height:90px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.ctl>.lab+select,.ctl>.lab+input[type=number]{margin-top:4px}
+.pbtn{min-height:40px;padding:0 12px;border:1px solid var(--rule);background:var(--field);cursor:pointer;font-variant:small-caps;letter-spacing:.03em;font-size:16px;border-radius:0}
+.pbtn:hover{border-color:var(--ink)}
+.pbtn.sm{min-height:34px;font-size:15px}
+.prow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.prow select{flex:1}
+.item{border-top:1px solid var(--rule);padding:14px 0 4px;margin-bottom:6px}
+.item .ih{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-style:italic;font-size:18px;color:var(--red)}
 .item .ih .sp{flex:1}
-.dot{width:12px;height:12px;border-radius:99px;flex:none}
-.seg{display:flex;gap:4px;margin-bottom:10px}
-.seg button{flex:1;min-height:40px;border-radius:8px;border:1px solid #3a4775;background:var(--panel);color:var(--pink);cursor:pointer;font-size:18px}
-.seg button.on{background:var(--accent);border-color:var(--accent)}
-.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;min-height:36px}
-.chk input{width:18px;height:18px;accent-color:var(--accent)}
-.colr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.colr input[type=color]{width:44px;height:36px;border:1px solid #3a4775;border-radius:8px;background:none;padding:2px;cursor:pointer}
-.chip{width:26px;height:26px;border-radius:6px;border:1px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
-.modal{position:fixed;inset:0;background:rgba(5,8,20,.75);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.dot{width:22px;height:3px;flex:none}
+.dot.sw{width:14px;height:14px;outline:1px solid var(--rule)}
+.seg{display:flex;margin-bottom:8px;border:1px solid var(--rule)}
+.seg button{flex:1;min-height:40px;border:0;border-right:1px solid var(--rule);background:var(--field);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.seg svg{width:20px;height:20px}
+.colr{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 12px}
+.colr input[type=color]{width:44px;height:34px;border:1px solid var(--rule);background:var(--field);padding:2px;cursor:pointer;border-radius:0}
+.chip{width:26px;height:26px;border:1px solid var(--rule);cursor:pointer;padding:0;border-radius:0}
+.spec h3{font-weight:500;font-style:italic;color:var(--red);font-size:18px;margin:24px 0 6px;border-top:1px solid var(--rule);padding-top:14px}
+.modal{position:fixed;inset:0;background:rgba(30,20,10,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
 .modal.on{display:flex}
-.mbox{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;max-width:min(680px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.mbox img{max-width:100%;max-height:62vh;object-fit:contain;align-self:center}
-.mbox pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:light-dark(#f2f1ec,#0f1220);padding:12px;border-radius:8px;margin:0}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel);color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+.mbox{background:var(--paper);color:var(--ink);outline:1px solid var(--rule);outline-offset:-8px;padding:28px;max-width:min(680px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.mbox h3{font-weight:500;font-size:24px;margin:0}
+.mbox img{max-width:100%;max-height:60vh;object-fit:contain;align-self:center}
+.mbox pre{white-space:pre-wrap;font:16px/1.55 "EB Garamond",Georgia,serif;margin:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0}
+.mbox .r{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;font-style:italic;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
 .toast.on{opacity:1}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.panel{position:static;max-height:none}.pbody{overflow:visible}
-  .tabs{position:sticky;top:0;background:var(--panel);z-index:2}}
-@media(max-width:640px){.cloth{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row}.side>*{flex:1}#main{max-height:64vh}.thumb canvas,.thumb img{height:120px}}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mast .intro{display:none}}
+@media(max-width:920px){.app{grid-template-columns:minmax(0,1fr)}.spec{position:static;max-height:none;border-left:0;box-shadow:none;border-top:1px solid var(--rule)}.pbody{overflow:visible}
+  .tabs{position:sticky;top:0;background:var(--paper);z-index:2}}
+@media(max-width:640px){.plate-row{grid-template-columns:minmax(0,1fr)}.mast{gap:14px}.mast svg{width:48px;height:48px}#main{max-height:62vh}
+  .acts{display:grid;grid-template-columns:1fr 1fr}.acts .btn.pri{grid-column:1/-1}.thumb canvas,.thumb img{height:120px}.diagwrap{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<header class="mast">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"><defs><rect id="lp" x="-30" y="-13" width="60" height="26" rx="13"/></defs>
+    <g fill="none"><g stroke="var(--red)" stroke-width="5.5"><use href="#lp"/><use href="#lp" transform="rotate(45)"/><use href="#lp" transform="rotate(90)"/><use href="#lp" transform="rotate(135)"/></g>
+    <g stroke="var(--paper)" stroke-width="1.6"><use href="#lp"/><use href="#lp" transform="rotate(45)"/><use href="#lp" transform="rotate(90)"/><use href="#lp" transform="rotate(135)"/></g>
+    <circle r="6" stroke="var(--blue)" stroke-width="2"/><circle r="44" stroke="var(--blue)" stroke-width=".8" stroke-dasharray="1.5 3"/></g></svg>
+  <div><h1>Batik Fold Lab</h1><p class="sub">A pattern book of folded, waxed and cracked cloth</p></div>
+  <p class="intro">Fold the cloth, dip it in wax, unfold it and dye it. The same recipe never gives the same cloth twice, so each plate is one possible outcome, worth trying on real fabric.</p>
+</header>
 <div class="app">
-<section class="stage">
-  <div class="head">
-    <h1>Batik Fold Lab</h1>
-    <p>Fold the cloth, dip it in wax, unfold it and dye it, as many times as you like. The same recipe never gives the same cloth twice, so use it to find patterns worth trying on real fabric.</p>
-    <div class="steps"><span>Fold</span><span>Dip in wax</span><span>Dry &amp; unfold</span><span>Cracks open</span><span>Dye</span></div>
+<main class="folio">
+  <div class="plate-row">
+    <figure class="plate">
+      <div class="bed"><div class="inner"><canvas id="main" width="400" height="900" aria-label="Generated batik cloth"></canvas><canvas id="over"></canvas></div></div>
+      <figcaption><span class="pl" id="plateNo">Plate</span><span id="capT"></span><label class="chk"><input type="checkbox" id="showCreases"> Show creases</label><span id="status"></span></figcaption>
+    </figure>
+    <aside class="margin">
+      <div><h3>Fold plan</h3><div class="diagwrap"><canvas id="diag" width="150" height="390"></canvas>
+        <div class="legend"><i></i>Where the wax reaches. Ruled lines are the creases, coloured in the order they are folded.</div></div></div>
+      <div class="acts">
+        <button class="btn pri" id="bNew">New outcome</button>
+        <button class="btn" id="bSurprise">Surprise me</button>
+        <button class="btn" id="bKeep">Keep this plate</button>
+        <button class="btn" id="bImg">Save image</button>
+        <button class="btn" id="bRecipe">Recipe for real cloth</button>
+      </div>
+    </aside>
   </div>
-  <div class="cloth">
-    <div class="wrap"><div class="inner"><canvas id="main" width="400" height="900" aria-label="Generated batik cloth"></canvas><canvas id="over"></canvas></div><div id="busy">Dyeing…</div></div>
-    <div class="side">
-      <div class="diagram"><h3>Fold plan</h3><canvas id="diag" width="150" height="390"></canvas>
-        <div class="legend"><i style="background:var(--wax)"></i>where wax reaches<br>Coloured lines are creases, in fold order.</div></div>
-    </div>
-  </div>
-  <div class="actions">
-    <button class="btn pri" id="bNew">New outcome</button>
-    <button class="btn" id="bSurprise">Surprise me</button>
-    <button class="btn" id="bKeep">Keep in collection</button>
-    <button class="btn" id="bImg">Save image</button>
-    <button class="btn" id="bRecipe">Recipe for real cloth</button>
-  </div>
-  <div class="meta"><span id="seedTxt"></span><label><input type="checkbox" id="showCreases"> Show creases</label><span id="timeTxt"></span></div>
-  <div class="sec">
-    <div class="row"><h3>Same recipe, other outcomes</h3><button class="btn" id="bShuffle">Shuffle</button></div>
+  <section class="sec">
+    <div class="row"><div><h2>Further impressions</h2><p>The same recipe, folded and cracked again. Choose one to study it.</p></div><button class="btn" id="bShuffle">Shuffle</button></div>
     <div class="grid" id="vars"></div>
-  </div>
-  <div class="sec">
-    <div class="row"><h3>Collection</h3></div>
+  </section>
+  <section class="sec">
+    <div class="row"><div><h2>Kept plates</h2><p>Saved in this browser.</p></div></div>
     <div class="grid" id="gallery"></div>
-  </div>
-</section>
-
-<aside class="panel">
-  <div class="ptop">
-    <div class="ctl" style="margin:0"><div class="lab">Start from a recipe</div>
-      <div class="r"><select id="recipeSel"></select></div></div>
-  </div>
+  </section>
+</main>
+<aside class="spec">
+  <div class="stop"><h2>Specification</h2>
+    <div class="ctl" style="margin:0"><div class="lab">Begin from a recipe</div><select id="recipeSel" aria-label="Begin from a recipe"></select></div></div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="pbody" id="pbody"></div>
 </aside>
 </div>
-
-<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
@@ -179,19 +198,19 @@ const EDGES={whole:'Whole bundle submerged',bottom:'Bottom edge',top:'Top edge',
 const EDGEV={bottom:[0,1],top:[0,-1],left:[-1,0],right:[1,0],corner:[.7071,.7071]};
 const MOTIFS={none:'None',rings:'Rings',dots:'Dots',flowers:'Small flowers',lattice:'Lattice diamonds'};
 const DYES=[['Indigo','#22345f'],['Light indigo','#5b7bb5'],['Madder','#8e2f2a'],['Maroon','#5c1f30'],['Rust','#a5562e'],['Turmeric','#c99a2e'],['Olive','#6b6738'],['Teal','#1f5f63'],['Iron black','#26262b'],['Grey','#6f7178']];
-const FCOL=['#e8604a','#e5c25a','#5fc7a8','#7aa7ff','#d47ce0','#f29b4b','#9ed36a'];
+const FCOL=['#ad3f28','#2b3a76','#b8862c','#4f7a5a','#7a3f6e','#3f7f9a','#8a5a2b'];
 const DEF={fabric:{size:'stole',type:'cotton',base:'#eeebe2',weave:.5},
   folds:[{angle:90,pos:.5,flip:false},{angle:0,pos:.5,flip:false},{angle:0,pos:.5,flip:false}],compression:.55,
-  wax:{edge:'whole',depth:.7,coverage:.85,thickness:.5,brittle:.65,dips:1,patch:.45},
+  wax:{edge:'whole',depth:.7,coverage:.42,thickness:.5,brittle:.65,dips:1,patch:.7},
   unfold:{pull:0,force:.5,echo:.35},
   cracks:{density:.6,length:.55,branch:.5,width:.35,bleed:.35,follow:.55},
   frag:{amount:.25,size:.4},
-  layers:[{color:'#22345f',strength:.9,wax:1}],
-  motif:{type:'none',arrange:'scattered',density:.4,size:.5,mode:'resist',border:false},
+  layers:[{color:'#2a4a86',strength:.85,wax:1}],
+  motif:{type:'rings',arrange:'clustered',density:.45,size:.55,mode:'resist',border:true},
   chaos:.3};
 const RECIPES={
-  crackle:{n:'Crackle field',s:{}},
-  stole:{n:'Stole with rings and borders',s:{motif:{type:'rings',arrange:'clustered',density:.45,size:.55,mode:'resist',border:true},layers:[{color:'#2a4a86',strength:.85,wax:1}],wax:{coverage:.42,patch:.7}}},
+  stole:{n:'Indigo stole, rings and borders',s:{}},
+  crackle:{n:'Crackle field',s:{motif:{type:'none',border:false},layers:[{color:'#22345f',strength:.9,wax:1}],wax:{coverage:.85,patch:.45}}},
   corner:{n:'Corner dip, diamond folds',s:{fabric:{size:'square'},folds:[{angle:90,pos:.5},{angle:0,pos:.5},{angle:45,pos:.5}],wax:{edge:'corner',depth:.6}}},
   rust:{n:'Rust and indigo layers',s:{layers:[{color:'#a5562e',strength:.75,wax:.55},{color:'#1d2c55',strength:.85,wax:1}],motif:{type:'rings',arrange:'clustered',density:.5,size:.45,mode:'resist',border:false},frag:{amount:.45,size:.5}}},
   runner:{n:'Weathered wall hanging',s:{fabric:{size:'hanging',type:'khadi'},folds:[{angle:90,pos:.5},{angle:90,pos:.5},{angle:0,pos:.5}],layers:[{color:'#c99a2e',strength:.55,wax:.4},{color:'#2b2a20',strength:.85,wax:1}],motif:{type:'dots',arrange:'grid',density:.55,size:.4,mode:'resist',border:true},frag:{amount:.55,size:.6}}},
@@ -394,7 +413,7 @@ function drawOverlay(res,cv){
 function drawDiagram(st){
   const cv=$('#diag'),A=SIZES[st.fabric.size].a,W=A>=1?Math.round(Math.min(150,280/A)):150,H=Math.round(W*A);
   const geo=computeFolds({...st,chaos:0},A,rng32(1)),map=buildMap(geo,W,H);cv.width=W;cv.height=H;
-  const g=cv.getContext('2d'),im=g.createImageData(W,H),d=im.data,b=hex2rgb(st.fabric.base),wx=hex2rgb('#e5c25a'),th=1.2/W;
+  const g=cv.getContext('2d'),im=g.createImageData(W,H),d=im.data,b=hex2rgb(st.fabric.base),wx=hex2rgb('#d9b65c'),th=1.2/W;
   for(let id=0;id<W*H;id++){const z=dipZone(st,geo,map.fx[id],map.fy[id],0,st.wax.depth)*.55;let c=[lerp(b[0],wx[0],z),lerp(b[1],wx[1],z),lerp(b[2],wx[2],z)];
     if(map.cd[id]<th)c=hex2rgb(FCOL[map.ck[id]%FCOL.length]);d[id*4]=c[0]*255;d[id*4+1]=c[1]*255;d[id*4+2]=c[2]*255;d[id*4+3]=255}
   g.putImageData(im,0,0);
@@ -403,24 +422,26 @@ function drawDiagram(st){
 // ---------- state & UI ----------
 let state,seed=(Math.random()*1e9)|0,varSeeds=[],lastRes=null,token=0;
 try{const s=JSON.parse(localStorage.getItem('batik-lab-state'));if(s&&s.st)state=merge(clone(DEF),s.st),state.folds=s.st.folds,state.layers=s.st.layers;if(s&&s.seed)seed=s.seed}catch(e){}
-if(!state)state=fromRecipe('crackle');
+if(!state)state=fromRecipe('stole');
 const newSeeds=()=>{varSeeds=Array.from({length:6},()=>(Math.random()*1e9)|0)};newSeeds();
 function persist(){try{localStorage.setItem('batik-lab-state',JSON.stringify({st:state,seed}))}catch(e){}}
 let tm=null;
-function changed(rebuild){if(rebuild)buildPanes();drawDiagram(state);$('#busy').classList.add('on');clearTimeout(tm);tm=setTimeout(renderAll,130);persist()}
+function changed(rebuild){if(rebuild)buildPanes();drawDiagram(state);$('#status').textContent='Dyeing…';clearTimeout(tm);tm=setTimeout(renderAll,130);persist()}
 function renderAll(){
   const my=++token,t0=performance.now();
   lastRes=render(state,seed,isSmall()?300000:520000,$('#main'));
-  $('#timeTxt').textContent=`Rendered in ${Math.round(performance.now()-t0)} ms`;
-  $('#seedTxt').textContent=`Outcome #${seed}`;
+  $('#plateNo').textContent=`Plate ${seed}`;
+  $('#capT').textContent=`${FABRICS[state.fabric.type].n}, ${SIZES[state.fabric.size].n.toLowerCase()} · ${state.folds.length} fold${state.folds.length===1?'':'s'} · ${state.layers.length} dye round${state.layers.length===1?'':'s'}`;
   if($('#showCreases').checked){$('#over').style.display='block';drawOverlay(lastRes,$('#over'))}else $('#over').style.display='none';
-  $('#busy').classList.remove('on');
+  $('#status').textContent='';
   const box=$('#vars');box.innerHTML='';
-  varSeeds.forEach((s,i)=>{const b=el('button','thumb');b.setAttribute('aria-label','Use this outcome');const c=el('canvas');b.append(c);box.append(b);
+  varSeeds.forEach((s,i)=>{const b=el('button','thumb');b.setAttribute('aria-label','Study impression '+ROM[i]);const f=el('div','f'),c=el('canvas');f.append(c);b.append(f,el('span','n',ROM[i]));box.append(b);
     b.onclick=()=>{seed=s;varSeeds[i]=(Math.random()*1e9)|0;changed();window.scrollTo({top:0,behavior:'smooth'})};
     setTimeout(()=>{if(my===token)render(state,s,40000,c)},30+i*15)});
 }
 const isSmall=()=>innerWidth<640;
+const ROM=['i','ii','iii','iv','v','vi','vii','viii'];
+const ico=(a,b,c,d)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M${a} ${b}L${c} ${d}" stroke="currentColor" stroke-width="2" stroke-linecap="square" fill="none"/></svg>`;
 
 // control builders
 function ctl(p,label,obj,key,min,max,step,fmt,ends,cb){
@@ -448,10 +469,10 @@ const PANES={
     const ps=el('select');ps.innerHTML='<option value="">Fold presets…</option>'+Object.entries(FPRESETS).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
     ps.onchange=()=>{if(!ps.value)return;state.folds=clone(FPRESETS[ps.value].f).map(f=>({flip:false,...f}));changed(true)};
     const rb=el('button','pbtn','Random folds');rb.onclick=()=>{state.folds=randomFolds();changed(true)};pr.append(ps,rb);p.append(pr);
-    state.folds.forEach((f,k)=>{const it=el('div','item'),h=el('div','ih');h.innerHTML=`<span class="dot" style="background:${FCOL[k%FCOL.length]}"></span>Fold ${k+1}<span class="sp"></span>`;
+    state.folds.forEach((f,k)=>{const it=el('div','item'),h=el('div','ih');h.innerHTML=`<span class="dot" style="background:${FCOL[k%FCOL.length]}"></span>Fold ${ROM[k]}<span class="sp"></span>`;
       const del=el('button','pbtn sm','Remove');del.onclick=()=>{state.folds.splice(k,1);changed(true)};h.append(del);it.append(h);
       const seg=el('div','seg');let ang;
-      [[90,'│','Vertical'],[0,'─','Horizontal'],[45,'╲','Diagonal down-right'],[135,'╱','Diagonal down-left']].forEach(([a,g,t])=>{const b=el('button',f.angle===a?'on':'',g);b.title=t;b.setAttribute('aria-label',t);
+      [[90,ico(12,3,12,21),'Vertical'],[0,ico(3,12,21,12),'Horizontal'],[45,ico(5,5,19,19),'Diagonal down-right'],[135,ico(19,5,5,19),'Diagonal down-left']].forEach(([a,g,t])=>{const b=el('button',f.angle===a?'on':'',g);b.title=t;b.setAttribute('aria-label',t);
         b.onclick=()=>{f.angle=a;ang.value=a;ang.oninput();seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};seg.append(b)});
       it.append(seg);ang=ctl(it,'Angle',f,'angle',0,180,1,deg,null,()=>{seg.querySelectorAll('button').forEach((x,i)=>x.classList.toggle('on',[90,0,45,135][i]===f.angle));changed()});
       ctl(it,'Position across bundle',f,'pos',.05,.95,.01);chk(it,'Fold the other side over',f,'flip');p.append(it)});
@@ -482,7 +503,7 @@ const PANES={
     p.append(el('h3',null,'Fragmentation'));hint(p,'Flakes of wax that break off completely leave solid patches of dye.');
     ctl(p,'Detached flakes',state.frag,'amount',0,1,.01,null,['none','many']);ctl(p,'Flake size',state.frag,'size',0,1,.01,null,['chips','large']);},
   Dye(p){hint(p,'Each round is waxed, cracked and dyed again, building colour in layers. Rounds are applied top to bottom.');
-    state.layers.forEach((l,k)=>{const it=el('div','item'),h=el('div','ih');h.innerHTML=`<span class="dot" style="background:${esc(l.color)}"></span>Dye round ${k+1}<span class="sp"></span>`;
+    state.layers.forEach((l,k)=>{const it=el('div','item'),h=el('div','ih');h.innerHTML=`<span class="dot sw" style="background:${esc(l.color)}"></span>Dye round ${ROM[k]}<span class="sp"></span>`;
       if(state.layers.length>1){const d=el('button','pbtn sm','Remove');d.onclick=()=>{state.layers.splice(k,1);changed(true)};h.append(d)}it.append(h);
       const c=el('div','colr'),i=el('input');i.type='color';i.value=l.color;i.setAttribute('aria-label','Dye colour');i.oninput=()=>{l.color=i.value;h.querySelector('.dot').style.background=l.color;changed()};c.append(i);
       for(const[n,hx]of DYES)c.append(Object.assign(el('button','chip'),{style:`background:${hx}`,title:n,onclick:()=>{l.color=hx;i.value=hx;h.querySelector('.dot').style.background=hx;changed()}}));it.append(c);
@@ -559,21 +580,25 @@ $('#bNew').onclick=()=>{seed=(Math.random()*1e9)|0;changed()};
 $('#bSurprise').onclick=surprise;
 $('#bShuffle').onclick=()=>{newSeeds();renderAll()};
 $('#showCreases').onchange=()=>{if(lastRes){$('#over').style.display=$('#showCreases').checked?'block':'none';if($('#showCreases').checked)drawOverlay(lastRes,$('#over'))}};
-$('#bImg').onclick=()=>modal(`<h3 style="margin:0">Save this cloth</h3><img alt="Generated batik cloth" src="${$('#main').toDataURL('image/png')}"><p class="empty" style="margin:0">Press and hold (phone) or right-click (computer) the image to save it.</p>`);
-$('#bRecipe').onclick=()=>{const t=recipeText();modal(`<h3 style="margin:0">Recipe for real cloth</h3><pre>${esc(t)}</pre>`);const b=el('button','btn pri','Copy recipe');
+$('#bImg').onclick=()=>modal(`<h3>Save this plate</h3><img alt="Generated batik cloth" src="${$('#main').toDataURL('image/png')}"><p class="empty" style="margin:0">Press and hold (phone) or right-click (computer) the image to save it.</p>`);
+$('#bRecipe').onclick=()=>{const t=recipeText();modal(`<h3>Recipe for real cloth</h3><pre>${esc(t)}</pre>`);const b=el('button','btn pri','Copy recipe');
   b.onclick=async()=>{try{await navigator.clipboard.writeText(t);toast('Recipe copied')}catch(e){toast('Select the text to copy it')}};$('#mbox').insertBefore(b,$('#mbox').lastChild)};
 
 // collection
 function loadGal(){try{return JSON.parse(localStorage.getItem('batik-lab-gallery'))||[]}catch(e){return[]}}
 function saveGal(g){try{localStorage.setItem('batik-lab-gallery',JSON.stringify(g));return true}catch(e){toast('Could not save: browser storage is full or off');return false}}
 function drawGal(){const g=loadGal(),box=$('#gallery');box.innerHTML='';
-  if(!g.length){box.append(el('p','empty','Nothing kept yet. Press “Keep in collection” on a cloth you like; it stays in this browser.'));box.style.display='block';return}
-  box.style.display='';g.forEach((it,i)=>{const b=el('div','thumb'),im=el('img');im.src=it.img;im.alt='Kept cloth';b.tabIndex=0;b.append(im);
+  if(!g.length){box.append(el('p','empty','Nothing kept yet. Choose “Keep this plate” beside a cloth you like.'));box.style.display='block';return}
+  box.style.display='';g.forEach((it,i)=>{const b=el('div','thumb'),f=el('div','f'),im=el('img');im.src=it.img;im.alt='Kept cloth';b.tabIndex=0;f.append(im);b.append(f,el('span','n','Plate '+it.seed));
     const x=el('button','x','×');x.setAttribute('aria-label','Remove from collection');x.onclick=e=>{e.stopPropagation();g.splice(i,1);saveGal(g);drawGal()};b.append(x);
     b.onclick=()=>{state=merge(clone(DEF),it.st);state.folds=it.st.folds;state.layers=it.st.layers;seed=it.seed;changed(true);window.scrollTo({top:0,behavior:'smooth'})};
     b.onkeydown=e=>{if(e.key==='Enter')b.onclick()};box.append(b)})}
-$('#bKeep').onclick=()=>{const c=el('canvas');render(state,seed,40000,c);const g=loadGal();g.unshift({img:c.toDataURL('image/jpeg',.82),st:clone(state),seed});if(g.length>30)g.pop();if(saveGal(g)){drawGal();toast('Kept in collection')}};
+$('#bKeep').onclick=()=>{const c=el('canvas');render(state,seed,40000,c);const g=loadGal();g.unshift({img:c.toDataURL('image/jpeg',.82),st:clone(state),seed});if(g.length>30)g.pop();if(saveGal(g)){drawGal();toast('Plate kept')}};
 
+// faint laid-paper grain on the page
+try{const c=document.createElement('canvas');c.width=c.height=220;const g=c.getContext('2d'),im=g.createImageData(220,220),r=rng32(7);
+  for(let i=0;i<220*220;i++){const v=r(),row=(i/220|0)%7===0?.5:0;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v<.5?60:255;im.data[i*4+3]=Math.round((Math.abs(v-.5)*14)+row*6)}
+  g.putImageData(im,0,0);document.body.style.backgroundImage=`url(${c.toDataURL()})`}catch(e){}
 buildPanes();drawGal();changed();
 }
 </script>
