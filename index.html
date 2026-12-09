@@ -12,9 +12,9 @@
 /* VOICE: a printing kit laid on a workshop table; bold, calm, unhurried; never childish.
    IDEA: every control is a physical object (cloth, block, pot, hands); choosing means picking up an object.
    PICTURE: the cloth itself, large, folding, cracking and taking dye under the finger.
-   COLOUR and TYPE: ultramarine #1738C5 and unbleached cotton #F3EFDF only; Mukta Vaani / Mukta for Gujarati, Hindi and English, Instrument Serif for the wordmark.
+   COLOUR and TYPE: rust #A4441F and light mint #E2F2E6 only; Mukta Vaani / Mukta for Gujarati, Hindi and English, Instrument Serif for the wordmark.
    LAYOUT: one process strip, cloth first, one tool column, one obvious next step; offset print-registration edges on buttons. */
-:root{--b:#1738C5;--c:#F3EFDF;--ink:var(--b);--paper:var(--c);color-scheme:light;--r:6px;--top:4.4rem;
+:root{--b:#A4441F;--c:#E2F2E6;--ink:var(--b);--paper:var(--c);color-scheme:light;--r:6px;--top:4.4rem;
   --f:"Mukta Vaani","Noto Sans Gujarati","Mukta","Noto Sans Devanagari",system-ui,sans-serif}
 :root[data-theme=dark]{--ink:var(--c);--paper:var(--b);color-scheme:dark}
 html[lang=hi]{--f:"Mukta","Noto Sans Devanagari","Mukta Vaani",system-ui,sans-serif}
@@ -251,6 +251,15 @@ textarea.inp{padding:.6rem .9rem;min-height:6rem}
 @keyframes dip{0%,100%{transform:translateY(-6px)}50%{transform:translateY(5px)}}
 html.still *,html.still *::before{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sl{margin:.1rem 0 .4rem}.slv{min-height:1.2rem;text-align:right;font-weight:800;font-size:.95rem}
+.sl input[type=range]{display:block;width:100%;height:2.75rem;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+.sl input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--ink)}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.sl input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--ink)}
+.sl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.sl input[type=range]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sll{display:flex;justify-content:space-between;font-size:.88rem}
+.dye svg{width:2.6rem;height:2.6rem}
 </style>
 </head>
 <body>
@@ -325,6 +334,7 @@ html.still *,html.still *::before{animation:none!important;transition:none!impor
 'use strict';
 /* ================= helpers ================= */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const lk=(a,v)=>{v=Math.max(0,Math.min(a.length-1,+v||0));const f=Math.floor(v),c=Math.min(a.length-1,f+1);return a[f]+(a[c]-a[f])*(v-f)};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -470,7 +480,7 @@ function dipZone(side,b,qx,qy,wick,depth){
 const GAP=[1.06,1.6,2.4];
 function genPrints(d){
   const out=d.prints.slice(),cw=d.cloth.w,ch=d.cloth.h,R=d.repeat;
-  if(R&&BLK[R.b]){const B=BLK[R.b],sc=R.s??1,s=Math.max(B.w,B.h)*sc,g=s*GAP[R.gap??1],rot=R.rot||0,tn=R.turn||'same';
+  if(R&&BLK[R.b]){const B=BLK[R.b],sc=R.s??1,s=Math.max(B.w,B.h)*sc,g=s*lk(GAP,R.gap??1),rot=R.rot||0,tn=R.turn||'same';
     const put=(x,y,r0,row,col)=>{let r=r0+rot,fx=0;const odd=(row+col)%2;
       if(tn==='alt'&&odd)r+=180;else if(tn==='step')r+=((row+col)%4)*90;else if(tn==='mirror'&&col%2)fx=1;
       out.push({b:R.b,mode:R.mode,s:sc,x,y,r,fx,color:R.color2&&odd?R.color2:R.color})};
@@ -479,7 +489,7 @@ function genPrints(d){
     else{let row=0;for(let y=g/2;y<ch+s/2;y+=g,row++){const off=R.arr==='stagger'?(row%2)*g/2:R.arr==='diag'?(row*g/3)%g:0;let col=0;
       for(let x=g/2+off-g;x<cw+s/2;x+=g,col++)if(x>-s/2)put(x,y,R.arr==='diag'?45:0,row,col)}}}
   const Bd=d.border;
-  if(Bd&&BLK[Bd.b]){const B=BLK[Bd.b],sc=Bd.s??1,L=B.w*sc,T=B.h*sc,ins=[0,2,5][Bd.inset??0],ed=Bd.edges||'all',face=Bd.face==='out'?180:0,CB=Bd.corner&&BLK[Bd.corner]&&ed==='all'?Bd.corner:null;let k=0;
+  if(Bd&&BLK[Bd.b]){const B=BLK[Bd.b],sc=Bd.s??1,L=B.w*sc,T=B.h*sc,ins=lk([0,2,5],Bd.inset??0),ed=Bd.edges||'all',face=Bd.face==='out'?180:0,CB=Bd.corner&&BLK[Bd.corner]&&ed==='all'?Bd.corner:null;let k=0;
     const col=()=>Bd.color2&&(k++)%2?Bd.color2:Bd.color,o=()=>({b:Bd.b,mode:Bd.mode,s:sc,color:col()});
     for(let ri=0;ri<(Bd.rows||1);ri++){const off=ins+ri*T*1.2,x0=off,x1=cw-off,y0=off,y1=ch-off;if(x1-x0<T*2.2||y1-y0<T*2.2)break;
       if(ed!=='lr'){const a=x0+(CB?T:0),b=x1-(CB?T:0),nx=Math.max(1,Math.floor((b-a)/L)),sx=(b-a)/nx;
@@ -509,7 +519,7 @@ function printsFor(d,W,H){const k='p'+JSON.stringify([d.prints,d.repeat,d.border
 function waxFor(d,G,PR,W,H,A){const wx=d.wax,k='w'+JSON.stringify([G.key,PR.k,wx.dip,wx.paint,wx.p.thickness,d.compression,d.seed]);
   return memo(k,()=>{const out=new Float32Array(W*H),{geo,map}=G;
     if(wx.dip.on){const nz=new Noise(d.seed*3+11),cov=lerp(.7,.985,wx.p.thickness),thr=lerp(.2,.72,1-cov);
-      for(let id=0;id<W*H;id++){const qx=map.fx[id],qy=map.fy[id],z=dipZone(wx.dip.side,geo.bb,qx,qy,nz.fbm(qx*6+5,qy*6+3,2)-.5,[.3,.6,.995][wx.dip.depth]??wx.dip.depth);
+      for(let id=0;id<W*H;id++){const qx=map.fx[id],qy=map.fy[id],z=dipZone(wx.dip.side,geo.bb,qx,qy,nz.fbm(qx*6+5,qy*6+3,2)-.5,lk([.3,.6,.995],wx.dip.depth));
         if(z>0)out[id]=z*sstep(thr-.04,thr+.04,nz.fbm(qx*4+33,qy*4+71,3))}}
     if(wx.paint.length){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.lineCap=g.lineJoin='round';
       for(const s of wx.paint){g.globalCompositeOperation=s.e?'destination-out':'source-over';g.strokeStyle=g.fillStyle='#fff';g.lineWidth=s.r*W;
@@ -593,7 +603,7 @@ function compose(d,cv,px,mode,o={}){
   const stages=mode==='dyed'?d.colours:[d.colours[0]];
   const CR=showCr?stages.map((_,k)=>crackFor(d,G,W,H,A,k)):[];
   const MO=mode==='dyed'?stages.map((_,k)=>mottleFor(d,W,H,k)):[];
-  const DC=stages.map(s=>hex2rgb(s.c)),DS=stages.map(s=>DEPTH[s.depth??2]*(o.dye??1));
+  const DC=stages.map(s=>hex2rgb(s.c)),DS=stages.map(s=>lk(DEPTH,s.depth??2)*(o.dye??1));
   const thick=d.wax.p.thickness,floor=Math.max(0,(1-thick)*.22),rev=o.reveal??2,map=G.map,tm=map.tm;
   const comp=d.compression,cwN=(1+comp*3.2)*(W/600)/W,ink=PR.ink,wpr=PR.wax;
   cv.width=W;cv.height=H;const g=cv.getContext('2d'),img=g.createImageData(W,H),D=img.data;
@@ -755,7 +765,7 @@ if(PF.lang)LANG=PF.lang;
 const rs=()=>(Math.random()*1e9)|0;
 const OPEN={gentle:{force:.2,length:.75,branch:.3,follow:.7,uneven:0,echo:.35},quick:{force:.85,length:.35,branch:.75,follow:.4,uneven:0,echo:.3},uneven:{force:.55,length:.55,branch:.5,follow:.5,uneven:1,echo:.2}};
 const AMT=[.3,.62,.95],WID=[.1,.38,.8],PCS=[{flakes:.03,flakeSize:.08},{flakes:.1,flakeSize:.16},{flakes:.26,flakeSize:.32}],THICK=[.25,.5,.85],COND=[.25,.6,.92];
-function crackP(c){return Object.assign({pull:0,bleed:.3},OPEN[c.open],{density:AMT[c.amount],width:WID[c.width]},PCS[c.pieces])}
+function crackP(c){return Object.assign({pull:0,bleed:.3},OPEN[c.open],{density:lk(AMT,c.amount),width:lk(WID,c.width),flakes:lk(PCS.map(q=>q.flakes),c.pieces),flakeSize:lk(PCS.map(q=>q.flakeSize),c.pieces)})}
 const CLOTHS={square:[50,50],small:[45,60],stole:[200,56],scarf:[180,70],large:[250,110]};
 const CLOTHC=[['#F2EDE0','c_nat'],['#FAF8F2','c_white'],['#EFE3BE','c_yel'],['#DEDFDB','c_grey'],['#DCE4EF','c_blue']];
 const DYES=[['#26386b','dy_indigo'],['#5b7bb5','dy_lind'],['#8e2f2a','dy_madder'],['#5c1f30','dy_maroon'],['#a5562e','dy_rust'],['#c99a2e','dy_turmeric'],['#6b6738','dy_olive'],['#26262b','dy_black'],['#1f5f63','dy_teal'],['#6f7178','dy_grey']];
@@ -819,7 +829,7 @@ function artMake(){return`<g fill="none" stroke="currentColor" stroke-width="5" 
  <path d="M208 70h40M262 80h34" stroke="var(--b)" stroke-width="4"/><path d="M236 24c-4-12 10-16 12-6 0-10 14-10 14 0 2-8 14-6 12 4l-2 14h-36z" fill="currentColor"/></g>
  <path d="M205 124v16M254 124v16M303 124v16" stroke-dasharray="3 9"/></g>`}
 function clothIll(w,h){const s=40/Math.max(w,h),W=w*s,H=h*s;return`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="${24-W/2}" y="${24-H/2}" width="${W}" height="${H}" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.5"/><path d="M${24-W/2+2} ${24+H/2+2.5}h${W-4}" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="1.5 2.5"/></svg>`}
-function potSvg(col){return`<svg viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round"><path style="fill:var(--paper)" d="M8 16h32l-3 23a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3z"/><path d="M10 22c4-3 9 3 14 0s9 3 14 0l-1.8 17a4 4 0 0 1-4 3H15.8a4 4 0 0 1-4-3z" fill="${col}" stroke="none"/><path d="M8 16h32l-3 23a4 4 0 0 1-4 3H15a4 4 0 0 1-4-3zM5 16h38"/></svg>`}
+function potSvg(col){return`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="${col}" style="stroke:var(--ink)" stroke-width="2"/></svg>`}
 function dirIll(a){const r=a*Math.PI/180,dx=Math.cos(r)*16,dy=Math.sin(r)*16;return`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true" style="stroke:var(--ink);fill:none;stroke-width:2.5"><rect x="8" y="8" width="32" height="32" style="fill:var(--paper)"/><path d="M${24-dx} ${24-dy}L${24+dx} ${24+dy}" stroke-width="3.5" stroke-dasharray="4 3"/></svg>`}
 function waxTabIll(m){return`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><use href="#i-${m==='dip'?'dip':m==='print'?'press':'brush'}"/></svg>`}
 function depthIll(dp){const y=14+(1-dp)*16;return`<svg class="ill a-dip" viewBox="0 0 48 48" aria-hidden="true" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round"><path style="fill:var(--paper)" d="M7 26h34l-3 15a4 4 0 0 1-4 3H14a4 4 0 0 1-4-3z"/><path d="M8.2 30h31.6l-2.3 11a4 4 0 0 1-4 3H14.5a4 4 0 0 1-4-3z" fill="url(#hatch)" stroke="none"/><path d="M7 26h34l-3 15a4 4 0 0 1-4 3H14a4 4 0 0 1-4-3zM4 26h40"/><rect x="16" y="${y-12}" width="16" height="22" style="fill:var(--paper)"/><rect x="16" y="${Math.max(y-12,30)}" width="16" height="${Math.max(0,y+10-Math.max(y-12,30))}" fill="url(#hatch)" stroke="none"/><rect x="16" y="${y-12}" width="16" height="22"/></svg>`}
@@ -908,7 +918,7 @@ function drawStage(fast){const cl=$('#cloth');if(!cl||!DR)return;cancelAnimation
   S.last=ENG.compose(D(),$('#cv'),px,MODE[S.step],{cracks:S.step==='crack',reveal:S.reveal,dye:S.dye});overlay()})}
 function overlay(){const ov=$('#ov'),oc=$('#ovc');if(!ov||!S.last)return;const d=D(),A=d.cloth.h/d.cloth.w;let h='';
   oc.width=1;oc.height=1;
-  if(S.step==='fold'&&!S.folded){const{W,H,G}=S.last,m=G.map;oc.width=W;oc.height=H;const g=oc.getContext('2d'),im=g.createImageData(W,H),dd=im.data,th=1.3*W/($('#cloth').clientWidth||W)/W,c=hex2rgb(getComputedStyle(document.body).color.startsWith('rgb(243')?'#F3EFDF':'#1738C5');
+  if(S.step==='fold'&&!S.folded){const{W,H,G}=S.last,m=G.map;oc.width=W;oc.height=H;const g=oc.getContext('2d'),im=g.createImageData(W,H),dd=im.data,th=1.3*W/($('#cloth').clientWidth||W)/W,c=hex2rgb(getComputedStyle(document.body).color.startsWith('rgb(226')?'#E2F2E6':'#A4441F');
     for(let i=0;i<W*H;i++)if(m.cd[i]<th){dd[i*4]=c[0]*255;dd[i*4+1]=c[1]*255;dd[i*4+2]=c[2]*255;dd[i*4+3]=235}g.putImageData(im,0,0)}
   if((S.step==='print'||(S.step==='wax'&&d.wax.tab==='print'))&&S.sel>=0&&d.prints[S.sel]){const p=d.prints[S.sel],B=ENG.BLK[p.b];if(B){const k=1/d.cloth.w,w=B.w*k*(p.s||1)*(p.sx||1),hh=B.h*k*(p.s||1);
     h+=`<g transform="translate(${p.x*k} ${p.y*k}) rotate(${p.r||0})"><rect x="${-w/2-.006}" y="${-hh/2-.006}" width="${w+.012}" height="${hh+.012}" fill="none" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/></g>`}}
@@ -932,13 +942,13 @@ function bindCloth(){const el=$('#cloth');let st=null;
       else if(s.hit>=0){S.sel=s.hit;tools();overlay()}
       else if(!s.moved)stampAt(s.p0,S.step==='wax'?'wax':null)}
     else if(S.step==='fold'&&s.snap){UND.push(s.snap);RED=[];DR.dirty=true;d.fold.preset='custom';saveDraft();refresh()}
-    else if(S.step==='wax'&&d.wax.tab==='paint'){const r=[.02,.045,.09][S.brush];commit(dd=>dd.wax.paint.push({pts:s.pts.map(q=>[+q[0].toFixed(4),+q[1].toFixed(4)]),r,e:S.erase?1:0}))}
+    else if(S.step==='wax'&&d.wax.tab==='paint'){const r=lk([.02,.045,.09],S.brush);commit(dd=>dd.wax.paint.push({pts:s.pts.map(q=>[+q[0].toFixed(4),+q[1].toFixed(4)]),r,e:S.erase?1:0}))}
     else if(S.step==='crack'){const len=s.pts.reduce((a,q,i)=>i?a+Math.hypot(q[0]-s.pts[i-1][0],q[1]-s.pts[i-1][1]):0,0);
       if(len<.015)commit(dd=>{dd.crack.taps.push([+s.p0[0].toFixed(4),+s.p0[1].toFixed(4)])});else commit(dd=>dd.crack.cuts.push(s.pts.map(q=>[+q[0].toFixed(4),+q[1].toFixed(4)])));
       tutDone(3)}}
 }
 function liveLine(pts){const ov=$('#ov');let l=ov.querySelector('.live');if(!l){l=document.createElementNS('http://www.w3.org/2000/svg','polyline');l.setAttribute('class','live');l.setAttribute('fill','none');l.setAttribute('stroke-linecap','round');l.setAttribute('stroke-linejoin','round');ov.appendChild(l)}
-  const paint=S.step==='wax';l.setAttribute('stroke',paint?(S.erase?'#F3EFDF':'rgba(230,212,150,.85)'):'#4a3a22');l.setAttribute('stroke-width',paint?[.02,.045,.09][S.brush]:.006);l.setAttribute('points',pts.map(p=>p.join(',')).join(' '))}
+  const paint=S.step==='wax';l.setAttribute('stroke',paint?(S.erase?'#E2F2E6':'rgba(230,212,150,.85)'):'#4a3a22');l.setAttribute('stroke-width',paint?lk([.02,.045,.09],S.brush):.006);l.setAttribute('points',pts.map(p=>p.join(',')).join(' '))}
 function hitPrint(p){const d=D(),k=d.cloth.w;for(let i=d.prints.length-1;i>=0;i--){const pr=d.prints[i],B=ENG.BLK[pr.b];if(!B)continue;const a=-(pr.r||0)*Math.PI/180,dx=p[0]*k-pr.x,dy=p[1]*k-pr.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);const sc=pr.s||1;if(Math.abs(lx)<=B.w*sc/2&&Math.abs(ly)<=B.h*sc/2)return i}return-1}
 function stampAt(p,force){const d=D(),c=d.cur,k=d.cloth.w;if(!ENG.BLK[c.b])return;const mode=force||c.mode;
   pressAnim(p,c.b);commit(dd=>{dd.prints.push({b:c.b,x:+(p[0]*k).toFixed(2),y:+(p[1]*k).toFixed(2),r:c.rot||0,s:c.s||1,mode,color:c.color})});S.sel=-1;tutDone(1)}
@@ -955,7 +965,7 @@ function playFold(toFolded,img,done){const cl=$('#cloth'),oc=$('#ovc'),cv=$('#cv
 function drawPieces(g,P,sc,img,dpr){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,g.canvas.height);const iw=img.width,ink=getComputedStyle(document.body).color;
   for(const p of P){g.save();g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0]*sc,q[1]*sc):g.moveTo(q[0]*sc,q[1]*sc));g.closePath();g.clip();const M=p.M;
     g.setTransform(sc*M[0]/iw,sc*M[1]/iw,sc*M[2]/iw,sc*M[3]/iw,sc*M[4],sc*M[5]);g.drawImage(img,0,0);g.setTransform(1,0,0,1,0,0);
-    if(p.back){g.fillStyle='rgba(23,56,197,.13)';g.fill()}g.restore();
+    if(p.back){g.fillStyle='rgba(164,68,31,.13)';g.fill()}g.restore();
     g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0]*sc,q[1]*sc):g.moveTo(q[0]*sc,q[1]*sc));g.closePath();g.strokeStyle=ink;g.lineWidth=2*dpr;g.stroke()}}
 function enterCrack(){const d=D();S.reveal=0;S.folded=false;const cv=$('#cv');if(!cv)return;
   const r=$('#cloth').getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),px=Math.min(r.width*r.height*dpr*dpr,isSmall()?300000:540000);
@@ -973,17 +983,17 @@ function mini(d,mode,crop=1,px=14000){const key=hashS(JSON.stringify([d,mode,cro
   return`<img class="ill" data-mk="${key}" alt="" ${MINI.has(key)?`src="${MINI.get(key)}"`:''} style="background:color-mix(in srgb,var(--ink) 8%,var(--paper))">`}
 function runMini(){if(mBusy||!MQ.length)return;mBusy=true;setTimeout(()=>{let q=MQ.shift();while(q&&!document.querySelector(`img[data-mk="${q.key}"]`))q=MQ.shift();if(!q){mBusy=false;return}try{const A=q.d.cloth.h/q.d.cloth.w,c=document.createElement('canvas');ENG.compose(q.d,c,q.px/(q.crop*q.crop),q.mode,{cracks:true});
     const o=document.createElement('canvas');o.width=o.height=120;const g=o.getContext('2d');let sw=c.width*q.crop,sh=sw;if(A<1||sh>c.height){sh=Math.min(c.height,c.width)*q.crop;sw=sh}
-    g.fillStyle='#F3EFDF';g.fillRect(0,0,120,120);if(q.crop===1){const s=Math.min(120/c.width,120/c.height);g.drawImage(c,(120-c.width*s)/2,(120-c.height*s)/2,c.width*s,c.height*s)}else g.drawImage(c,(c.width-sw)/2,(c.height-sh)/2,sw,sh,0,0,120,120);
+    g.fillStyle='#E2F2E6';g.fillRect(0,0,120,120);if(q.crop===1){const s=Math.min(120/c.width,120/c.height);g.drawImage(c,(120-c.width*s)/2,(120-c.height*s)/2,c.width*s,c.height*s)}else g.drawImage(c,(c.width-sw)/2,(c.height-sh)/2,sw,sh,0,0,120,120);
     const url=o.toDataURL();MINI.set(q.key,url);if(MINI.size>300)MINI.delete(MINI.keys().next().value);$$(`img[data-mk="${q.key}"]`).forEach(i=>i.src=url)}catch(e){console.warn(e)}mBusy=false;runMini()},16)}
 function blockCanvas(id,size=96){const B=ENG.BLK[id];if(!B)return'';return`<canvas class="ill bimg" data-b="${id}" width="${size}" height="${size}"></canvas>`}
 function paintBlocks(root=document){const col=getComputedStyle(document.body).color;$$('canvas.bimg',root).forEach(c=>{const B=ENG.BLK[c.dataset.b];if(!B)return;const g=c.getContext('2d'),S0=c.width,s=S0*.82/Math.max(B.cv.width,B.cv.height);g.clearRect(0,0,S0,S0);
-  const tc=ENG.tinted(c.dataset.b,col.startsWith('rgb(243')?'#F3EFDF':'#1738C5');g.drawImage(tc,(S0-B.cv.width*s)/2,(S0-B.cv.height*s)/2,B.cv.width*s,B.cv.height*s)})}
+  const tc=ENG.tinted(c.dataset.b,col.startsWith('rgb(226')?'#E2F2E6':'#A4441F');g.drawImage(tc,(S0-B.cv.width*s)/2,(S0-B.cv.height*s)/2,B.cv.width*s,B.cv.height*s)})}
 const FDEMO=[];let fdT=0;
 function foldDemos(){FDEMO.length=0;$$('canvas.fdemo').forEach(c=>{const A=D().cloth.h/D().cloth.w,folds=c.dataset.f==='none'?[]:foldPreset(c.dataset.f,A);FDEMO.push({c,A,geo:ENG.computeFolds(folds,A,null,0)})});
   cancelAnimationFrame(fdT);const T0=performance.now(),ink=getComputedStyle(document.body).color;
   const fr=now=>{for(const f of FDEMO){if(!f.c.isConnected)continue;const g=f.c.getContext('2d'),W=f.c.width,n=f.geo.folds.length,cyc=n+1.4,tt=reduced()?n:Math.min(n,((now-T0)/750)%cyc),sc=W*.86/Math.max(1,f.A),ox=(W-sc)/2,oy=(W-sc*f.A)/2;
       g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.setTransform(sc,0,0,sc,ox,oy);g.setLineDash([.03,.025]);g.lineWidth=2/sc;g.strokeStyle=ink;g.strokeRect(0,0,1,f.A);g.setLineDash([]);
-      for(const p of ENG.piecesAt(f.geo,f.A,tt)){g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=p.back?'#c9cfe9':'#F3EFDF';g.fill();g.lineWidth=2.5/sc;g.stroke()}}
+      for(const p of ENG.piecesAt(f.geo,f.A,tt)){g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=p.back?'#e9cbbd':'#E2F2E6';g.fill();g.lineWidth=2.5/sc;g.stroke()}}
     if(FDEMO.some(f=>f.c.isConnected)&&!reduced())fdT=requestAnimationFrame(fr)};fdT=requestAnimationFrame(fr)}
 
 /* ================= tool panels ================= */
@@ -1009,7 +1019,7 @@ TP.cloth=()=>{const d=D(),c=d.cloth;return lbl('l_shape')+`<div class="opts two"
  ${c.preset==='custom'?lbl('l_size')+`<div class="row" style="gap:1.2rem">${['w','h'].map(k=>`<div><div class="slab">${t(k==='w'?'width':'length')}</div><div class="stepper"><button data-act="dim" data-k="${k}" data-d="-5" aria-label="−">${ic('minus')}</button><input type="number" inputmode="numeric" id="dim-${k}" value="${c[k]}" aria-label="${t(k==='w'?'width':'length')} cm"><button data-act="dim" data-k="${k}" data-d="5" aria-label="+">${ic('plus')}</button></div></div>`).join('')}<span style="align-self:flex-end;padding-bottom:.8rem">cm</span></div>`:''}
  <button class="btn wide" data-act="turn" style="margin-top:1rem">${ic('turn')} ${t('turn')}</button>
  ${lbl('clothColour')}<div class="opts">${CLOTHC.map(([h,k])=>opt(`data-act="ccol" data-v="${h}"`,c.color===h,sq(h),t(k))).join('')}</div>
- ${moreBtn()}${PF.more?`<div class="more">${lbl('weave')}<div class="seg">${[[.15,'less'],[.5,'mid'],[.9,'moreW']].map(([v,k])=>`<button data-act="weave" data-v="${v}" aria-pressed="${Math.abs(c.weave-v)<.1}">${t(k)}</button>`).join('')}</div></div>`:''}`};
+ ${moreBtn()}${PF.more?`<div class="more">${lbl('weave')}${sl('weave',0,1,.05,c.weave,t('less'),t('moreW'))}</div>`:''}`};
 
 /* print */
 const curArr=d=>d.border?'border':d.repeat?d.repeat.arr:'free';
@@ -1024,19 +1034,18 @@ TP.print=()=>{const d=D(),c=d.cur,arr=curArr(d),R=d.repeat,Bd=d.border,sel=S.sel
   if(c.mode==='ink'){h+=lbl('inkColour')+`<div class="opts">${INKS.map(x=>csw(x,(sel?sel.color:c.color)===x,'ink')).join('')}</div>`;
     if(R||Bd){const c2=(R||Bd).color2||null;h+=lbl('altColour')+`<div class="opts">${[null,...INKS.filter(x=>x!==c.color)].map(x=>csw(x,c2===x,'ink2')).join('')}</div>`}}
   h+=lbl('arrangement')+`<div class="opts three">${['free','rows','stagger','diag','circle','border'].map(a=>opt(`data-act="arr" data-v="${a}"`,arr===a,mini(arrDemo(a),'plain',1,9000),t('a_'+a))).join('')}</div>`;
-  if(R)h+=lbl('spacing')+`<div class="opts three">${[0,1,2].map(g=>opt(`data-act="gap" data-v="${g}"`,(R.gap??1)===g,mini(arrDemo(R.arr,g),'plain',1,9000),t(['g_close','g_mid','g_far'][g]))).join('')}</div>`;
+  if(R)h+=lbl('spacing')+sl('gap',0,2,.05,R.gap??1,t('g_close'),t('g_far'));
   if(Bd){const ex=(o)=>mini(arrDemo('border',1,o),'plain',1,9000);
     h+=`<div style="border-top:3px solid var(--ink);margin-top:1.6rem;padding-top:.2rem">${lbl('borderOpts','border')}</div>`+lbl('bEdges')+`<div class="opts three">${['all','tb','lr'].map(e=>opt(`data-act="bed" data-v="${e}"`,(Bd.edges||'all')===e,ex({edges:e}),t('be_'+e))).join('')}</div>`
-     +lbl('bWidth')+`<div class="opts three">${[.7,1,1.4].map((v,i)=>opt(`data-act="bw" data-v="${v}"`,Math.abs((Bd.s??1)-v)<.01,ex({s:v}),t(['sz_s','sz_m','sz_l'][i]))).join('')}</div>`
-     +lbl('bInset')+`<div class="opts three">${[0,1,2].map(i=>opt(`data-act="bin" data-v="${i}"`,(Bd.inset??0)===i,ex({inset:i}),t('bi_'+i))).join('')}</div>`
+     +lbl('bWidth')+sl('bw',.4,2,.05,Bd.s??1,t('sz_s'),t('sz_l'),Math.round((Bd.s??1)*100)+'%')
+     +lbl('bInset')+sl('bin',0,2,.05,Bd.inset??0,t('bi_0'),t('bi_2'))
      +lbl('bRows')+`<div class="opts three">${[1,2].map(i=>opt(`data-act="brow" data-v="${i}"`,(Bd.rows||1)===i,ex({rows:i}),t('br_'+i))).join('')}</div>`
      +lbl('bFace')+`<div class="opts three">${['in','out'].map(f=>opt(`data-act="bface" data-v="${f}"`,(Bd.face||'in')===f,ex({face:f}),t('bf_'+f))).join('')}</div>`
      +((Bd.edges||'all')==='all'?lbl('bCorner')+`<div class="tray"><button class="opt" data-act="bcor" data-v="" aria-pressed="${!Bd.corner}">${tick()}${big('x','ill')}<span>${t('none')}</span></button>${allBlocks().filter(b=>b.cat==='corner'||b.id===Bd.corner).map(b=>opt(`data-act="bcor" data-v="${b.id}"`,Bd.corner===b.id,blockCanvas(b.id),nm(b))).join('')}</div>`:'')}
-  if(!Bd||sel||R||arr==='free'){h+=lbl('blockSize')+`<div class="opts">${SIZES.map((v,i)=>opt(`data-act="psize" data-v="${v}"`,Math.abs(curS-v)<.01,bview(c.b,28*v+10),t(['sz_s','sz_m','sz_l','sz_xl'][i]))).join('')}</div>`
-    +lbl('turnQ')+`<div class="opts">${ANGS.map(a=>opt(`data-act="prot" data-v="${a}"`,((curR%360)+360)%360===a,bview(c.b,62,a),a+'°')).join('')}</div>`;
+  if(!Bd||sel||R||arr==='free'){h+=lbl('blockSize')+sl('size',.3,3,.05,curS,t('sz_s'),t('sz_xl'),Math.round(curS*100)+'%')
+    +lbl('turnQ')+sl('rot',0,360,5,((curR%360)+360)%360,'0°','360°',Math.round(((curR%360)+360)%360)+'°');
     if(R)h+=lbl('turnPat')+`<div class="opts">${['same','alt','step','mirror'].map(k=>opt(`data-act="pturn" data-v="${k}"`,(R.turn||'same')===k,mini(arrDemo('rows',0,{turn:k,arr:'rows',s:.9}),'plain',1,9000),t('tp_'+k))).join('')}</div>`;
-    if(more)h+=`<div class="more"><div class="row" style="gap:1.4rem"><div><div class="slab">${t('blockSize')}</div><div class="stepper"><button data-act="psizeStep" data-d="-.1" aria-label="${t('smaller')}">${ic('minus')}</button><input readonly value="${Math.round(curS*100)}%" aria-label="${t('blockSize')}"><button data-act="psizeStep" data-d=".1" aria-label="${t('bigger')}">${ic('plus')}</button></div></div>
-     <div><div class="slab">${t('turnQ')}</div><div class="stepper"><button data-act="protStep" data-d="-15" aria-label="${t('rotL')}">${ic('rotl')}</button><input readonly value="${Math.round(curR)}°" aria-label="${t('turnQ')}"><button data-act="protStep" data-d="15" aria-label="${t('rotR')}">${ic('rotr')}</button></div></div></div></div>`}
+  }
   h+=moreBtn()+`<p class="note-s" style="margin-top:1.2rem">${t('dragMove')}</p>`;
   if(d.prints.length||R||Bd)h+=`<button class="btn wide flat" data-act="clearPrints" style="margin-top:1rem">${ic('trash')} ${t('clearPrints')}</button>`;
   return h};
@@ -1053,32 +1062,32 @@ TP.fold=()=>{const d=D(),F=d.fold.folds,last=F[F.length-1];
 SB.fold=()=>D().fold.folds.length?(S.folded?`<button class="btn pri" data-act="unfoldShow">${ic('open')} ${t('openCloth')}</button>`:`<button class="btn pri" data-act="foldShow">${ic('folded')} ${t('showFolded')}</button>`):'';
 
 /* wax */
-function dipSvg(dp){const d=D(),on=d.wax.dip.on,y=on?[96,114,134][dp.depth]:20;return`<svg id="dipsvg" viewBox="0 -70 220 240" role="img" aria-label="${t('dragDip')}" style="width:100%;max-width:14rem;touch-action:none;cursor:grab;display:block;margin:auto;fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round">
+function dipSvg(dp){const d=D(),on=d.wax.dip.on,y=on?lk([96,114,134],dp.depth):20;return`<svg id="dipsvg" viewBox="0 -70 220 240" role="img" aria-label="${t('dragDip')}" style="width:100%;max-width:14rem;touch-action:none;cursor:grab;display:block;margin:auto;fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round">
  <path d="M30 78h160l-12 78a8 8 0 0 1-8 6H50a8 8 0 0 1-8-6z" style="fill:var(--paper)"/><path d="M33 96h154l-9 60a8 8 0 0 1-8 6H50a8 8 0 0 1-8-6z" fill="url(#hatch)" stroke="none"/><path d="M30 78h160l-12 78a8 8 0 0 1-8 6H50a8 8 0 0 1-8-6zM18 78h184"/>
  <g id="dipb" transform="translate(0 ${y})"><rect x="86" y="-50" width="48" height="66" style="fill:var(--paper)"/>${on?`<rect x="86" y="${Math.max(-50,96-y)}" width="48" height="${Math.max(0,16-Math.max(-50,96-y))}" fill="url(#hatch)" stroke="none"/>`:''}<rect x="86" y="-50" width="48" height="66"/><path d="M110 -50v66" stroke-dasharray="4 5" stroke-width="2.5"/><use href="#i-hand" x="88" y="-80" width="44" height="44"/></g></svg>`}
 TP.wax=()=>{const d=D(),w=d.wax,tab=w.tab,use={dip:w.dip.on,print:d.prints.some(p=>p.mode==='wax')||(d.repeat&&d.repeat.mode==='wax')||(d.border&&d.border.mode==='wax'),paint:w.paint.some(p=>!p.e)};
   let h=`<div style="margin:.2rem 0 1rem">${WAXSEQ()}<p class="note-s" style="text-align:center">${t('waxSeq')}</p></div><div class="opts three">${['dip','print','paint'].map(k=>opt(`data-act="wtab" data-v="${k}"`,tab===k,waxTabIll(k),t('w_'+k),use[k]?'● '+t('inUse'):'')).join('')}</div>`;
-  if(tab==='dip')h+=`<div style="margin-top:1.2rem">${dipSvg(w.dip)}<p class="note-s" style="text-align:center">${t('dragDip')}</p></div>`+lbl('howDeep')+`<div class="opts three">${['d_little','d_half','d_all'].map((k,i)=>opt(`data-act="depth" data-v="${i}"`,w.dip.on&&w.dip.depth===i,depthIll([.3,.6,.95][i]),t(k))).join('')}</div>`+
+  if(tab==='dip')h+=`<div style="margin-top:1.2rem">${dipSvg(w.dip)}<p class="note-s" style="text-align:center">${t('dragDip')}</p></div>`+lbl('howDeep')+sl('depth',0,2,.05,w.dip.depth,t('d_little'),t('d_all'))+
     lbl('sideQ')+`<div class="opts three">${['bottom','corner','edges'].map(s=>opt(`data-act="side" data-v="${s}"`,w.dip.side===s,sideIll(s),t('s_'+s))).join('')}</div>`+
     `<button class="btn wide ${w.dip.on?'flat':'pri'}" data-act="dipToggle" style="margin-top:1rem" aria-pressed="${!w.dip.on}">${w.dip.on?ic('x')+' '+t('noDip'):ic('dip')+' '+t('dipAgain')}</button>`;
   if(tab==='print')h+=lbl('blocks')+blockTray(d.cur.b)+`<p class="note-s">${t('say_print')}</p>`;
-  if(tab==='paint')h+=lbl('brushSize')+`<div class="opts three">${[0,1,2].map(i=>opt(`data-act="brush" data-v="${i}"`,!S.erase&&S.brush===i,brushIll(i),t(['thin','mid','thick'][i]))).join('')}</div>
+  if(tab==='paint')h+=lbl('brushSize')+`${sl('brush',0,2,.05,S.brush,t('thin'),t('thick'))}
    <div class="row" style="margin-top:1rem"><button class="btn" data-act="eraser" aria-pressed="${S.erase}">${ic('erase')} ${t('eraser')}</button>${w.paint.length?`<button class="btn flat" data-act="clearPaint">${ic('trash')} ${t('clearPaint')}</button>`:''}</div><p class="note-s" style="margin-top:.8rem">${t('paintHint')}</p>`;
-  h+=moreBtn();if(PF.more){const sd=swatchDesign(d);h+=`<div class="more">${lbl('thickness')}<div class="opts three">${[0,1,2].map(i=>{const x=clone(sd);x.wax.thick=i;x.wax.p.thickness=THICK[i];return opt(`data-act="thick" data-v="${i}"`,w.thick===i,mini(x,'dyed',.5),t(['thin','mid','thick'][i]))}).join('')}</div>
-   ${lbl('condition')}<div class="opts three">${[0,1,2].map(i=>{const x=clone(sd);x.wax.cond=i;x.wax.p.brittle=COND[i];return opt(`data-act="cond" data-v="${i}"`,w.cond===i,mini(x,'dyed',.5),t(['soft','between','brittle'][i]))}).join('')}</div></div>`}
+  h+=moreBtn();if(PF.more){const sd=swatchDesign(d);h+=`<div class="more">${lbl('thickness')}${sl('thick',0,2,.05,w.thick,t('thin'),t('thick'))}
+   ${lbl('condition')}${sl('cond',0,2,.05,w.cond,t('soft'),t('brittle'))}</div>`}
   return h};
 
 /* crack */
 function crackVar(fn){const x=swatchDesign(D());fn(x);x.crack.p=crackP(x.crack);return x}
 TP.crack=()=>{const d=D(),c=d.crack;
   return lbl('opening')+`<div class="opts three">${['gentle','quick','uneven'].map(k=>opt(`data-act="copen" data-v="${k}"`,c.open===k,openIll(k),t('o_'+k))).join('')}</div>
-  ${lbl('cracks')}<div class="opts three">${[0,1,2].map(i=>opt(`data-act="camt" data-v="${i}"`,c.amount===i,mini(crackVar(x=>x.crack.amount=i),'dyed',.55),t(['few','some','many'][i]))).join('')}</div>
+  ${lbl('cracks')}${sl('camt',0,2,.05,c.amount,t('few'),t('many'))}
   ${lbl('sameDiff')}<div class="opts three">${[0,1,2].map(i=>{const s=(d.seed+i*7919)>>>0;return opt(`data-act="cseed" data-v="${s}"`,d.seed===s,mini(crackVar(x=>x.seed=s),'dyed',.55),'')}).join('')}</div>
   <div class="row" style="margin-top:1rem;gap:1.2rem"><span class="row" style="gap:.4rem">${ic('sign')} ${t('dragCrack')}</span><span class="row" style="gap:.4rem">${ic('hand')} ${t('tapPress')}</span></div>
   ${c.cuts.length||c.taps.length?`<button class="btn flat wide" data-act="clearCuts" style="margin-top:1rem">${ic('erase')} ${t('removeMine')}</button>`:''}
   ${c.kept?`<p class="note-s" style="margin-top:1rem;display:flex;gap:.5rem">${ic('check')}${t('keptNote')}</p>`:''}
-  ${moreBtn()}${PF.more?`<div class="more">${lbl('crackWidth')}<div class="opts three">${[0,1,2].map(i=>opt(`data-act="cwid" data-v="${i}"`,c.width===i,mini(crackVar(x=>x.crack.width=i),'dyed',.35),t(['fine','mid','thickC'][i]))).join('')}</div>
-   ${lbl('pieces')}<div class="opts three">${[0,1,2].map(i=>opt(`data-act="cpcs" data-v="${i}"`,c.pieces===i,mini(crackVar(x=>x.crack.pieces=i),'dyed',.35),t(['small','mid','large'][i]))).join('')}</div></div>`:''}`};
+  ${moreBtn()}${PF.more?`<div class="more">${lbl('crackWidth')}${sl('cwid',0,2,.05,c.width,t('fine'),t('thickC'))}
+   ${lbl('pieces')}${sl('cpcs',0,2,.05,c.pieces,t('small'),t('large'))}</div>`:''}`};
 SB.crack=()=>`<button class="btn" data-act="tryAnother" ${D().crack.kept?'disabled':''}>${ic('shuffle')} ${t('tryAnother')}</button><button class="btn ${D().crack.kept?'':'pri'}" data-act="keep" aria-pressed="${D().crack.kept}">${ic(D().crack.kept?'check':'star')} ${D().crack.kept?t('kept'):t('keepThis')}</button>`;
 
 /* colour */
@@ -1089,10 +1098,20 @@ TP.colour=()=>{const d=D(),st=d.colours,k=Math.min(S.stage,st.length-1),cur=st[k
   ${lbl('pots')}<div class="dots">${DYES.map(([h,n])=>`<button class="dye" data-act="dye" data-v="${h}" aria-pressed="${cur.c===h}">${tick()}${potSvg(h)}<span>${t(n)}</span></button>`).join('')}
    <label class="dye" style="cursor:pointer">${potSvg('#8a8a8a')}<span>${t('mix')}</span><input type="color" id="mixc" value="${cur.c}" class="sr"></label></div>
   ${PF.recent.length?lbl('recent')+`<div class="dots">${PF.recent.map(h=>`<button class="dye" data-act="dye" data-v="${h}" aria-pressed="${cur.c===h}">${tick()}${potSvg(h)}<span>${dyeName(h)||h}</span></button>`).join('')}</div>`:''}
-  ${lbl('strength')}<div class="opts three">${[0,1,2].map(i=>opt(`data-act="sdepth" data-v="${i}"`,(cur.depth??2)===i,`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" fill="${cur.c}" fill-opacity="${[.38,.65,1][i]}" style="stroke:var(--ink)" stroke-width="2.5"/></svg>`,t(['light','mid','deep'][i]))).join('')}</div>
+  ${lbl('strength')}${sl('sdepth',0,2,.05,cur.depth??2,t('light'),t('deep'))}
   <p class="note-s" style="margin-top:1.2rem">${t('colourNote')}</p>`};
 
-function bindTools(){const m=$('#mixc');if(m)m.onchange=()=>setDye(m.value);
+function sl(k,min,max,step,v,lo,hi,out=''){return`<div class="sl"><div class="slv"><output id="o-${k}">${out}</output></div><input type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-sl="${k}" aria-valuetext="${out||v}"><div class="sll"><span>${lo}</span><span>${hi}</span></div></div>`}
+const SLF={weave:(d,v)=>d.cloth.weave=v,gap:(d,v)=>{d.repeat.gap=v;d.cur.gap=v},bw:(d,v)=>d.border.s=v,bin:(d,v)=>d.border.inset=v,
+ size:(d,v)=>{d.cur.s=v;const p=d.prints[S.sel];if(p)p.s=v;else if(d.repeat)d.repeat.s=v},rot:(d,v)=>{d.cur.rot=v;const p=d.prints[S.sel];if(p)p.r=v;else if(d.repeat)d.repeat.rot=v},
+ depth:(d,v)=>{d.wax.dip.on=true;d.wax.dip.depth=v},thick:(d,v)=>{d.wax.thick=v;d.wax.p.thickness=lk(THICK,v)},cond:(d,v)=>{d.wax.cond=v;d.wax.p.brittle=lk(COND,v)},
+ camt:(d,v)=>{d.crack.amount=v;d.crack.p=crackP(d.crack)},cwid:(d,v)=>{d.crack.width=v;d.crack.p=crackP(d.crack)},cpcs:(d,v)=>{d.crack.pieces=v;d.crack.p=crackP(d.crack)},
+ sdepth:(d,v)=>{d.colours[Math.min(S.stage,d.colours.length-1)].depth=v}};
+const SLOUT={bw:v=>Math.round(v*100)+'%',size:v=>Math.round(v*100)+'%',rot:v=>Math.round(v)+'°'};let slSnap=null;
+function bindSliders(){$$('[data-sl]').forEach(i=>{const k=i.dataset.sl;
+  i.oninput=()=>{const v=+i.value;if(SLOUT[k]){const o=$('#o-'+k);if(o)o.textContent=SLOUT[k](v)}if(k==='brush'){S.brush=v;return}if(!slSnap)slSnap=JSON.stringify(D());SLF[k](D(),v);if(k==='depth'){const b=$('#dipb');b&&b.setAttribute('transform',`translate(0 ${lk([96,114,134],v)})`)}drawStage(true)};
+  i.onchange=()=>{if(k==='brush'||!slSnap)return;UND.push(slSnap);if(UND.length>80)UND.shift();RED=[];slSnap=null;DR.dirty=true;saveDraft();refresh()}})}
+function bindTools(){bindSliders();const m=$('#mixc');if(m)m.onchange=()=>setDye(m.value);
   for(const k of['w','h']){const i=$('#dim-'+k);if(i)i.onchange=()=>commit(d=>{d.cloth[k]=clamp(+i.value||10,10,400);d.cloth.preset='custom';refold(d)})}
   const ds=$('#dipsvg');if(ds){let on=false,y0=0,d0=0;ds.onpointerdown=e=>{on=true;ds.setPointerCapture(e.pointerId);y0=e.clientY};
     ds.onpointermove=e=>{if(!on)return;const r=ds.getBoundingClientRect(),y=(e.clientY-r.top)/r.height*240-70,b=$('#dipb');b.setAttribute('transform',`translate(0 ${clamp(y-10,20,134)})`)};
@@ -1118,7 +1137,7 @@ function fitReveal(){fitCloth()}
 function bindMag(el){const mg=$('#mag'),mc=mg.querySelector('canvas'),g=mc.getContext('2d');let hi=null;
   const show=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;if(x<0||y<0||x>1||y>1){mg.style.display='none';return}
     if(!hi){hi=document.createElement('canvas');ENG.compose(D(),hi,1400000,'dyed',{})}
-    mg.style.display='block';const off=e.pointerType==='touch'?-120:0;mg.style.left=(e.clientX-90)+'px';mg.style.top=(e.clientY-90+off)+'px';const sz=hi.width/8;g.fillStyle='#F3EFDF';g.fillRect(0,0,360,360);g.drawImage(hi,x*hi.width-sz/2,y*hi.height-sz/2,sz,sz,0,0,360,360)};
+    mg.style.display='block';const off=e.pointerType==='touch'?-120:0;mg.style.left=(e.clientX-90)+'px';mg.style.top=(e.clientY-90+off)+'px';const sz=hi.width/8;g.fillStyle='#E2F2E6';g.fillRect(0,0,360,360);g.drawImage(hi,x*hi.width-sz/2,y*hi.height-sz/2,sz,sz,0,0,360,360)};
   el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);show(e)};el.onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')show(e)};el.onpointerup=el.onpointerleave=el.onpointercancel=()=>{mg.style.display='none'}}
 function thumb(d,px=36000){const c=document.createElement('canvas');ENG.compose(d,c,px,'dyed',{});return c.toDataURL('image/jpeg',.82)}
 let REC=null;
@@ -1242,7 +1261,7 @@ const GUIDES=[['g_stamp','say_print',()=>`<svg viewBox="0 0 400 290" style="widt
 V.help=()=>`<section class="page"><div class="phead"><h1>${t('help')}</h1><button class="btn pri big" data-act="practice">${ic('play')} ${t('practice')}</button></div>
  <div class="guides">${GUIDES.map(([k,b,ill])=>`<div class="guide"><div>${ill()}</div><div><h2>${t(k)}</h2><p style="font-size:1.2rem;margin:.5rem 0 .8rem">${t(b)}</p>${spk(b)}</div></div>`).join('')}</div></section>`;
 AFTER.help=()=>{D()||(DR=DR);if(!D()){FDEMO.length=0;const c=$('canvas.fdemo');if(c){const A=1,geo=ENG.computeFolds(foldPreset('quarters',1),A,null,0);FDEMO.push({c,A,geo});animDemos()}}else foldDemos()};
-function animDemos(){cancelAnimationFrame(fdT);const T0=performance.now(),ink=getComputedStyle(document.body).color;const fr=now=>{for(const f of FDEMO){if(!f.c.isConnected)continue;const g=f.c.getContext('2d'),W=f.c.width,n=f.geo.folds.length,tt=reduced()?n:Math.min(n,((now-T0)/750)%(n+1.4)),sc=W*.86;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.setTransform(sc,0,0,sc,W*.07,W*.07);g.lineWidth=2.5/sc;g.strokeStyle=ink;for(const p of ENG.piecesAt(f.geo,1,tt)){g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=p.back?'#c9cfe9':'#F3EFDF';g.fill();g.stroke()}}if(FDEMO.some(f=>f.c.isConnected)&&!reduced())fdT=requestAnimationFrame(fr)};fdT=requestAnimationFrame(fr)}
+function animDemos(){cancelAnimationFrame(fdT);const T0=performance.now(),ink=getComputedStyle(document.body).color;const fr=now=>{for(const f of FDEMO){if(!f.c.isConnected)continue;const g=f.c.getContext('2d'),W=f.c.width,n=f.geo.folds.length,tt=reduced()?n:Math.min(n,((now-T0)/750)%(n+1.4)),sc=W*.86;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.setTransform(sc,0,0,sc,W*.07,W*.07);g.lineWidth=2.5/sc;g.strokeStyle=ink;for(const p of ENG.piecesAt(f.geo,1,tt)){g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=p.back?'#e9cbbd':'#E2F2E6';g.fill();g.stroke()}}if(FDEMO.some(f=>f.c.isConnected)&&!reduced())fdT=requestAnimationFrame(fr)};fdT=requestAnimationFrame(fr)}
 const seg2=(act,cur,items)=>`<div class="seg">${items.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
 V.settings=()=>`<section class="page"><div class="phead"><h1>${t('settings')}</h1></div><div class="sets">
  <section><h2>${t('s_lang')}</h2><div class="acts">${['gu','hi','en'].map(l=>`<button class="btn wide ${l===LANG?'pri':''}" data-act="pickLang" data-l="${l}" lang="${l}" aria-pressed="${l===LANG}">${LNAME[l]}</button>`).join('')}</div></section>
