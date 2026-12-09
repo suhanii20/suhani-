@@ -1,18 +1,45 @@
-# Batik Fold Lab
+# AFTER WAX
 
-An interactive website for trying out fold-and-dip wax resist (crackle batik) before working on real fabric.
-
-Open `index.html` in a browser. There's nothing to install and no build step.
+A private digital workshop for trying folded and cracked batik on screen before working with real cloth.
+It is a single page, `index.html`, so open it in any browser. Nothing is installed and nothing is sent anywhere.
 
 ## How it works
 
-1. **Fold**: add folds (vertical, horizontal, diagonal or any angle). Each fold is made on the bundle folded so far, just like real cloth. The fold plan shows where the creases fall.
-2. **Wax**: dip the whole bundle, one edge, a corner or all outer edges. Set the depth, coverage, thickness, number of dips and brittleness (wax type and how cold it is).
-3. **Crack**: set the unfolding direction and roughness, crack density, length, branching and width, how closely cracks follow the creases, "fold echo" (cracks mirrored across the folded layers), dye bleed, and flakes of wax that break off.
-4. **Dye**: up to 4 dye rounds, each waxed and cracked again, so colours build up in layers.
-5. **Motif**: block-printed rings, dots, flowers or lattice, used as a resist or as dark print, plus border bands.
-6. **Chance**: how much outcomes made from the same recipe differ.
+You make a design in six steps, then reveal and save it:
 
-Each outcome has a number (seed): the same recipe with the same number always gives the same cloth. "New outcome" and the variation strip show other cloths made from the same recipe. "Recipe for real cloth" writes the settings out as steps the artisan can follow. "Keep in collection" saves favourites in the browser.
+| Step | What you do |
+|---|---|
+| Cloth | Choose a piece of cloth: square sample, stole, scarf, large cloth or your own size. Choose its colour. |
+| Print | Choose a block and tap the cloth to stamp it, or repeat it in rows, staggered, diagonal, circle or border. A print can be wax (stays light after dye) or colour. |
+| Fold | Pick a fold: half, quarters, accordion, diagonal, corner, many directions. Watch the cloth fold, and drag on it to move the last fold. |
+| Wax | Drag the folded cloth into the wax pot to choose how deep it goes. You can also print or paint with wax. |
+| Crack | The cloth opens and the wax cracks. Drag a finger to make your own cracks. Choose **Try another** or **Keep this one**. |
+| Colour | Choose dye pots, mix your own colour, set light, medium or deep, and add more dye stages. |
 
-Wax folding uses real reflection geometry, so wax reach and mirrored cracks line up with the creases. The cracks themselves are generated randomly rather than physically simulated: the aim is discovery, not an exact copy of the process.
+After the six steps comes the reveal, where you can look closer with a magnifier. Then **Save this design** and give it a name and collection, with an optional voice note.
+
+Other parts of the workshop:
+
+- **My designs**: collections, favourites, copy, rename, compare two designs, and delete with a recently deleted bin.
+- **Real cloth photos**: a photo of a physical sample linked to a digital design, always labelled.
+- **My blocks**: demo blocks, plus **Add a block** in six steps: photo, crop, print shape, check, size, save.
+- **Help**: picture guides and a short practice run on a demo cloth that you can skip or replay.
+- **Settings**: language, larger text, less movement, spoken guidance, privacy, and preview screens for error and empty states.
+
+The interface uses two colours only: ultramarine `#1738C5` and cotton `#F3EFDF`. Gujarati comes first, then Hindi, then English. "More control" adds finer options to the same design.
+
+## Honest limits of this prototype
+
+- Sign-in is a preview. No accounts are checked.
+- Designs, blocks, photos and voice notes are kept only in this browser on this device. There are no public pages, feeds, sharing links or downloads.
+- The demo blocks are synthetic shapes made for testing. They are not traditional motifs.
+- Screen colours are close, but they are not exact dye recipes.
+- Spoken guidance needs a voice for that language on the device. Voice notes need microphone permission.
+- A fluent speaker and the artisan should review all Gujarati and Hindi text, especially the craft words.
+- The interface has not been tested with artisans yet.
+
+The earlier experiment, Batik Fold Lab, is kept in `fold-lab.html`.
+
+---
+
+Traditional Batik block patterns courtesy of artisan Shakil Bhai, Kutch, India. Co-designed by Shakil Bhai, Jai Hong, and Suhani Gupta for Craft Systems, RISD Fall 2026. Intended for educational and non-commercial use only. Permission from the artisan and agreement with the student co-designers must be obtained prior to external distribution, reproduction, or commercial application.
