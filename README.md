@@ -10,7 +10,7 @@ You make a design in six steps, then reveal and save it:
 | Step | What you do |
 |---|---|
 | Cloth | Choose a piece of cloth: square sample, stole, scarf, large cloth or your own size. Choose its colour. |
-| Print | Choose a block and tap the cloth to stamp it, or repeat it in rows, staggered, diagonal, circle or border. A print can be wax (stays light after dye) or colour. |
+| Print | Choose a block and tap the cloth to stamp it, or repeat it in rows, staggered, diagonal, circle or border. A print can be wax (stays light after dye) or colour. Set block size, turning (0°, 45°, 90°, 180°, or patterns like every other upside down or mirrored) and a second colour that takes turns. For borders, choose which sides, how wide, how far from the edge, one or two rows, which way it faces, and a corner block. The **Block library** (36 demo blocks) adds blocks to your tray from the same section. |
 | Fold | Pick a fold: half, quarters, accordion, diagonal, corner, many directions. Watch the cloth fold, and drag on it to move the last fold. |
 | Wax | Drag the folded cloth into the wax pot to choose how deep it goes. You can also print or paint with wax. |
 | Crack | The cloth opens and the wax cracks. Drag a finger to make your own cracks. Choose **Try another** or **Keep this one**. |

@@ -359,13 +359,47 @@ const DEMO=[
  {id:'d-fan',cat:'corner',w:6,h:6,n:['પંખાનો ખૂણો','पंखे वाला कोना','Corner fan'],svg:'<path d="M4 4h92v10H14v82H4z"/><path d="M14 14L90 40 84 52zM14 14L60 84 48 90zM14 14L78 70 68 78z"/><circle cx="14" cy="14" r="10"/>'},
  {id:'d-steps',cat:'corner',w:6,h:6,n:['પગથિયાંનો ખૂણો','सीढ़ी वाला कोना','Stepped corner'],svg:'<path d="M4 4h92v14H18v78H4z"/><path d="M28 28h52v12H40v40H28z"/><path d="M50 50h20v20H50z"/>'}
 ];
+const ORIG=DEMO.map(b=>b.id);
+(()=>{const chk=[];for(let y=0;y<4;y++)for(let x=0;x<4;x++)if((x+y)%2===0)chk.push(`M${6+x*22} ${6+y*22}h22v22h-22z`);
+ const dots=[];for(let y=0;y<3;y++)for(let x=0;x<3;x++)dots.push(`<circle cx="${20+x*30}" cy="${20+y*30}" r="10"/>`);
+ const p8=[];for(let i=0;i<8;i++)p8.push(`<ellipse cx="50" cy="24" rx="9" ry="19" transform="rotate(${i*45} 50 50)"/>`);
+ const rays=[];for(let i=0;i<12;i++)rays.push(`<path d="M47 4h6l-1 16h-4z" transform="rotate(${i*30} 50 50)"/>`);
+ const saw=[];for(let i=0;i<10;i++)saw.push(`M${i*30} 86L${i*30+15} 22L${i*30+30} 86z`);
+ const sc=[];for(let i=0;i<10;i++)sc.push(`M${i*30} 30a15 15 0 0 0 30 0z`);
+ const ch=[];for(let i=0;i<6;i++)ch.push(`<ellipse cx="${25+i*50}" cy="50" rx="28" ry="18"/>`);
+ const leaves=[];for(let i=0;i<6;i++)leaves.push(`<ellipse cx="${25+i*50}" cy="${i%2?66:34}" rx="12" ry="7" transform="rotate(${i%2?30:-30} ${25+i*50} ${i%2?66:34})"/>`);
+ DEMO.push(
+ {id:'l-hex',cat:'shape',w:6,h:6,n:['ષટ્કોણ','षट्कोण','Hexagon'],svg:'<path fill-rule="evenodd" d="M50 4l40 23v46L50 96 10 73V27zM50 20L24 35v30l26 15 26-15V35z"/><circle cx="50" cy="50" r="10"/>'},
+ {id:'l-tri',cat:'shape',w:6,h:6,n:['બે ત્રિકોણ','दो त्रिकोण','Two triangles'],svg:'<path d="M50 6l44 40H6zM50 94L6 54h88z"/>'},
+ {id:'l-chev',cat:'shape',w:6,h:6,n:['તીર જેવી રેખા','तीर जैसी रेखा','Chevrons'],svg:'<path d="M4 18l46 28 46-28v18L50 64 4 36zM4 52l46 28 46-28v16L50 96 4 68z"/>'},
+ {id:'l-spiral',cat:'shape',w:6,h:6,n:['ગોળ ચક્કર','घुमावदार चक्र','Spiral'],svg:'<path fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" d="M50 50a6 6 0 0 1 12 0 14 14 0 0 1-28 0 22 22 0 0 1 44 0 30 30 0 0 1-60 0 38 38 0 0 1 76 0"/>'},
+ {id:'l-check',cat:'shape',w:6,h:6,n:['ચોકડી','चौखाने','Checks'],svg:`<path d="${chk.join('')}"/>`},
+ {id:'l-dots',cat:'shape',w:5,h:5,n:['નવ ટપકાં','नौ बिंदु','Nine dots'],svg:dots.join('')},
+ {id:'l-wave',cat:'shape',w:6,h:5,n:['લહેર','लहर','Waves'],vb:'0 0 100 84',svg:'<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round"><path d="M6 18q11-12 22 0t22 0 22 0 22 0"/><path d="M6 42q11-12 22 0t22 0 22 0 22 0"/><path d="M6 66q11-12 22 0t22 0 22 0 22 0"/></g>'},
+ {id:'l-diamonds',cat:'shape',w:6,h:6,n:['હીરાની જાળી','हीरों की जाली','Diamond lattice'],svg:'<path fill-rule="evenodd" d="M50 2l48 48-48 48L2 50zM50 18L18 50l32 32 32-32z"/><path d="M50 34l16 16-16 16-16-16z"/>'},
+ {id:'l-quatre',cat:'flower',w:6,h:6,n:['ચાર પાંખડી','चार पंखुड़ी','Four petals'],svg:'<circle cx="50" cy="26" r="20"/><circle cx="74" cy="50" r="20"/><circle cx="50" cy="74" r="20"/><circle cx="26" cy="50" r="20"/><circle cx="50" cy="50" r="9" fill="#fff"/>'},
+ {id:'l-petal8',cat:'flower',w:7,h:7,n:['આઠ પાંખડી','आठ पंखुड़ी','Eight petals'],svg:p8.join('')+'<circle cx="50" cy="50" r="8"/>'},
+ {id:'l-bud',cat:'flower',w:5,h:7,n:['કળી','कली','Bud'],vb:'0 0 70 100',svg:'<path d="M35 6C52 22 56 40 35 58 14 40 18 22 35 6z"/><path d="M32 56h6v40h-6z"/><path d="M35 80c10-12 22-14 30-12-6 10-18 14-30 12zM35 72C25 60 13 58 5 60c6 10 18 14 30 12z"/>'},
+ {id:'l-sun',cat:'flower',w:6,h:6,n:['કિરણવાળું ગોળ','किरणों वाला गोला','Rayed circle'],svg:rays.join('')+'<circle cx="50" cy="50" r="24"/>'},
+ {id:'l-saw',cat:'border',w:12,h:4,n:['ત્રિકોણ કિનારી','त्रिकोण किनारी','Triangle border'],vb:'0 0 300 100',svg:`<path d="M0 4h300v10H0zM0 88h300v8H0z${saw.join('')}"/>`},
+ {id:'l-scallop',cat:'border',w:12,h:4,n:['અર્ધગોળ કિનારી','अर्धगोल किनारी','Scallop border'],vb:'0 0 300 100',svg:`<path d="M0 4h300v12H0z${sc.join('')}"/><g>${Array.from({length:10},(_,i)=>`<circle cx="${15+i*30}" cy="76" r="8"/>`).join('')}</g>`},
+ {id:'l-chain',cat:'border',w:12,h:4,n:['સાંકળ કિનારી','ज़ंजीर किनारी','Chain border'],vb:'0 0 300 100',svg:`<g fill="none" stroke="#000" stroke-width="9">${ch.join('')}</g><path d="M0 2h300v8H0zM0 90h300v8H0z"/>`},
+ {id:'l-vine',cat:'border',w:12,h:4,n:['વેલ કિનારી','बेल किनारी','Vine border'],vb:'0 0 300 100',svg:`<path fill="none" stroke="#000" stroke-width="7" d="M0 50q25-30 50 0t50 0 50 0 50 0 50 0 50 0"/>${leaves.join('')}`},
+ {id:'l-bars',cat:'border',w:12,h:3,n:['પટ્ટા કિનારી','पट्टी किनारी','Striped border'],vb:'0 0 400 100',svg:'<path d="M0 4h400v22H0zM0 42h400v12H0zM0 70h400v26H0z"/>'},
+ {id:'l-ctri',cat:'corner',w:6,h:6,n:['ત્રિકોણ ખૂણો','त्रिकोण कोना','Triangle corner'],svg:'<path d="M4 4h92v12H16v80H4z"/><path d="M24 24h56L24 80z"/>'},
+ {id:'l-cquart',cat:'corner',w:6,h:6,n:['ગોળ ખૂણો','गोल कोना','Round corner'],svg:'<g fill="none" stroke="#000" stroke-width="10"><path d="M8 92A84 84 0 0 1 92 8"/><path d="M8 66a58 58 0 0 1 58-58"/></g><circle cx="16" cy="16" r="12"/>'},
+ {id:'l-cleaf',cat:'corner',w:6,h:6,n:['પાંદડાનો ખૂણો','पत्ती वाला कोना','Leaf corner'],svg:'<path d="M4 4h92v10H14v82H4z"/><path d="M20 20c40 2 64 26 66 66-40-2-64-26-66-66z"/>'},
+ {id:'l-drop',cat:'other',w:4,h:6,n:['ટીપું','बूँद','Drop'],vb:'0 0 66 100',svg:'<path fill-rule="evenodd" d="M33 4c18 30 29 48 29 64a29 29 0 0 1-58 0C4 52 15 34 33 4zM33 50a12 12 0 1 0 0 24 12 12 0 0 0 0-24z"/>'},
+ {id:'l-half',cat:'other',w:6,h:4,n:['અર્ધગોળ','अर्धगोला','Half circle'],vb:'0 0 100 60',svg:'<path d="M4 56a46 46 0 0 1 92 0z"/><path d="M22 56a28 28 0 0 1 56 0z" fill="#fff"/><path d="M38 56a12 12 0 0 1 24 0z"/>'},
+ {id:'l-hatch',cat:'other',w:6,h:6,n:['ત્રાંસી રેખા','तिरछी रेखाएँ','Slanted lines'],svg:'<g fill="none" stroke="#000" stroke-width="9"><path d="M-10 30L30-10M-10 60L60-10M-10 90L90-10M10 110L110 10M40 110L110 40M70 110L110 70"/></g>'},
+ {id:'l-ring3',cat:'other',w:6,h:6,n:['ત્રણ વીંટી','तीन घेरे','Three rings'],svg:'<g fill="none" stroke="#000" stroke-width="8"><circle cx="50" cy="30" r="20"/><circle cx="30" cy="66" r="20"/><circle cx="70" cy="66" r="20"/></g>'});})();
 const BLK={};// id -> {cv,w,h,ar}
 function blkSrc(b){return b.svg?`data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.vb||'0 0 100 100'}">${b.svg}</svg>`)}`:b.img}
 function loadBlock(b){
   return new Promise(res=>{const im=new Image();im.onload=()=>{const S=320,ar=b.w/b.h,cw=ar>=1?S:Math.round(S*ar),ch=ar>=1?Math.round(S/ar):S;
       const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const g=cv.getContext('2d');g.drawImage(im,0,0,cw,ch);
       // make a pure alpha mask (white where printing surface)
-      const d=g.getImageData(0,0,cw,ch),p=d.data;for(let i=0;i<p.length;i+=4){const a=p[i+3];p[i]=p[i+1]=p[i+2]=255;p[i+3]=a}g.putImageData(d,0,0);
+      const d=g.getImageData(0,0,cw,ch),p=d.data;for(let i=0;i<p.length;i+=4){const a=p[i+3]*(1-(p[i]+p[i+1]+p[i+2])/765);p[i]=p[i+1]=p[i+2]=255;p[i+3]=a}g.putImageData(d,0,0);
       BLK[b.id]={cv,w:b.w,h:b.h,tint:{}};res(true)};im.onerror=()=>res(false);im.src=blkSrc(b)});
 }
 function tinted(id,col){const B=BLK[id];if(!B)return null;if(B.tint[col])return B.tint[col];
@@ -436,15 +470,23 @@ function dipZone(side,b,qx,qy,wick,depth){
 const GAP=[1.06,1.6,2.4];
 function genPrints(d){
   const out=d.prints.slice(),cw=d.cloth.w,ch=d.cloth.h,R=d.repeat;
-  if(R&&BLK[R.b]){const B=BLK[R.b],s=Math.max(B.w,B.h),g=s*GAP[R.gap??1],o={b:R.b,mode:R.mode,color:R.color};
-    if(R.arr==='circle'){const cx=cw/2,cy=ch/2,rm=Math.hypot(cw,ch)/2;out.push({...o,x:cx,y:cy,r:0});
-      for(let rad=g;rad<rm+s;rad+=g){const n=Math.max(3,Math.floor(2*Math.PI*rad/g));for(let i=0;i<n;i++){const a=i/n*2*Math.PI,x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;if(x>-s&&y>-s&&x<cw+s&&y<ch+s)out.push({...o,x,y,r:a*180/Math.PI+90})}}}
-    else{let row=0;for(let y=g/2;y<ch+s/2;y+=g,row++){const off=R.arr==='stagger'?(row%2)*g/2:R.arr==='diag'?(row*g/3)%g:0;
-      for(let x=g/2+off-g;x<cw+s/2;x+=g)if(x>-s/2)out.push({...o,x,y,r:R.arr==='diag'?45:0})}}}
+  if(R&&BLK[R.b]){const B=BLK[R.b],sc=R.s??1,s=Math.max(B.w,B.h)*sc,g=s*GAP[R.gap??1],rot=R.rot||0,tn=R.turn||'same';
+    const put=(x,y,r0,row,col)=>{let r=r0+rot,fx=0;const odd=(row+col)%2;
+      if(tn==='alt'&&odd)r+=180;else if(tn==='step')r+=((row+col)%4)*90;else if(tn==='mirror'&&col%2)fx=1;
+      out.push({b:R.b,mode:R.mode,s:sc,x,y,r,fx,color:R.color2&&odd?R.color2:R.color})};
+    if(R.arr==='circle'){const cx=cw/2,cy=ch/2,rm=Math.hypot(cw,ch)/2;put(cx,cy,0,0,0);let ring=1;
+      for(let rad=g;rad<rm+s;rad+=g,ring++){const n=Math.max(3,Math.floor(2*Math.PI*rad/g));for(let i=0;i<n;i++){const a=i/n*2*Math.PI,x=cx+Math.cos(a)*rad,y=cy+Math.sin(a)*rad;if(x>-s&&y>-s&&x<cw+s&&y<ch+s)put(x,y,a*180/Math.PI+90,ring,i)}}}
+    else{let row=0;for(let y=g/2;y<ch+s/2;y+=g,row++){const off=R.arr==='stagger'?(row%2)*g/2:R.arr==='diag'?(row*g/3)%g:0;let col=0;
+      for(let x=g/2+off-g;x<cw+s/2;x+=g,col++)if(x>-s/2)put(x,y,R.arr==='diag'?45:0,row,col)}}}
   const Bd=d.border;
-  if(Bd&&BLK[Bd.b]){const B=BLK[Bd.b],s=B.w,t=B.h,o={b:Bd.b,mode:Bd.mode,color:Bd.color};
-    const nx=Math.max(1,Math.floor(cw/s)),sx=cw/nx;for(let i=0;i<nx;i++){out.push({...o,x:sx*(i+.5),y:t/2,r:0,sx:sx/s});out.push({...o,x:sx*(i+.5),y:ch-t/2,r:180,sx:sx/s})}
-    const ly=ch-2*t,ny=Math.max(1,Math.floor(ly/s)),sy=ly/ny;for(let i=0;i<ny;i++){out.push({...o,x:t/2,y:t+sy*(i+.5),r:-90,sx:sy/s});out.push({...o,x:cw-t/2,y:t+sy*(i+.5),r:90,sx:sy/s})}}
+  if(Bd&&BLK[Bd.b]){const B=BLK[Bd.b],sc=Bd.s??1,L=B.w*sc,T=B.h*sc,ins=[0,2,5][Bd.inset??0],ed=Bd.edges||'all',face=Bd.face==='out'?180:0,CB=Bd.corner&&BLK[Bd.corner]&&ed==='all'?Bd.corner:null;let k=0;
+    const col=()=>Bd.color2&&(k++)%2?Bd.color2:Bd.color,o=()=>({b:Bd.b,mode:Bd.mode,s:sc,color:col()});
+    for(let ri=0;ri<(Bd.rows||1);ri++){const off=ins+ri*T*1.2,x0=off,x1=cw-off,y0=off,y1=ch-off;if(x1-x0<T*2.2||y1-y0<T*2.2)break;
+      if(ed!=='lr'){const a=x0+(CB?T:0),b=x1-(CB?T:0),nx=Math.max(1,Math.floor((b-a)/L)),sx=(b-a)/nx;
+        for(let i=0;i<nx;i++){out.push({...o(),x:a+sx*(i+.5),y:y0+T/2,r:face,sx:sx/L});out.push({...o(),x:a+sx*(i+.5),y:y1-T/2,r:180+face,sx:sx/L})}}
+      if(ed!=='tb'){const a=y0+(ed==='all'?T:0),b=y1-(ed==='all'?T:0),ny=Math.max(1,Math.floor((b-a)/L)),sy=(b-a)/ny;
+        for(let i=0;i<ny;i++){out.push({...o(),x:x0+T/2,y:a+sy*(i+.5),r:-90+face,sx:sy/L});out.push({...o(),x:x1-T/2,y:a+sy*(i+.5),r:90+face,sx:sy/L})}}
+      if(CB){const C=BLK[CB],cs=T/Math.max(C.w,C.h);[[x0,y0,0],[x1,y0,90],[x1,y1,180],[x0,y1,270]].forEach(([x,y,r])=>out.push({b:CB,mode:Bd.mode,s:cs,color:Bd.color,x:x+(x===x0?T/2:-T/2),y:y+(y===y0?T/2:-T/2),r}))}}}
   return out;
 }
 
@@ -460,7 +502,7 @@ function printsFor(d,W,H){const k='p'+JSON.stringify([d.prints,d.repeat,d.border
   return memo(k,()=>{const wc=document.createElement('canvas'),ic=document.createElement('canvas');wc.width=ic.width=W;wc.height=ic.height=H;
     const wg=wc.getContext('2d'),ig=ic.getContext('2d'),k2=W/d.cloth.w,r=rng32(17);let any=false;
     for(const p of genPrints(d)){const B=BLK[p.b];if(!B)continue;any=true;const src=tinted(p.b,p.mode==='wax'?'#ffffff':(p.color||'#2b2a2f')),g=p.mode==='wax'?wg:ig;
-      const w=B.w*k2*(p.sx||1),h=B.h*k2;g.save();g.translate(p.x*k2,p.y*k2);g.rotate(((p.r||0)+(r()-.5)*2.4)*Math.PI/180);g.globalAlpha=.8+.2*r();g.drawImage(src,-w/2,-h/2,w,h);g.restore()}
+      const w=B.w*k2*(p.sx||1)*(p.s||1),h=B.h*k2*(p.s||1);g.save();g.translate(p.x*k2,p.y*k2);g.rotate(((p.r||0)+(r()-.5)*2.4)*Math.PI/180);if(p.fx)g.scale(-1,1);g.globalAlpha=.8+.2*r();g.drawImage(src,-w/2,-h/2,w,h);g.restore()}
     if(!any)return{k,wax:null,ink:null};
     const wd=wg.getImageData(0,0,W,H).data,wax=new Float32Array(W*H);for(let i=0;i<W*H;i++)wax[i]=wd[i*4+3]/255;
     return{k,wax,ink:ig.getImageData(0,0,W,H).data}})}
@@ -570,7 +612,7 @@ function compose(d,cv,px,mode,o={}){
   g.putImageData(img,0,0);
   return{W,H,A,G};
 }
-const ENG={DEMO,BLK,loadBlock,tinted,computeFolds,piecesAt,mapPoint,genPrints,compose,rng32,gauss,Noise,memo,bumpBlocks:()=>{BLKV++}};
+const ENG={DEMO,ORIG,BLK,loadBlock,tinted,computeFolds,piecesAt,mapPoint,genPrints,compose,rng32,gauss,Noise,memo,bumpBlocks:()=>{BLKV++}};
 
 /* ================= language ================= */
 // Gujarati | Hindi | English. Craft terms need review by a fluent speaker and the artisan.
@@ -676,6 +718,18 @@ tut_print:'છાપવા કાપડ પર ટેપ કરો|छापन�
 tut_colour:'એક રંગ પર ટેપ કરો|किसी रंग पर टैप करें|Tap a colour',
 pv_err:'ખોટો પાસવર્ડ|ग़लत पासवर्ड|Wrong password',pv_exp:'સમય પૂરો|समय पूरा|Session ended',pv_off:'ઇન્ટરનેટ નથી|इंटरनेट नहीं|No internet',pv_unsaved:'સાચવ્યું નથી|सहेजा नहीं|Unsaved design',pv_del:'કાઢવાની ખાતરી|मिटाने की पुष्टि|Delete check',pv_empty:'ખાલી સંગ્રહ|खाली संग्रह|Empty collection',
 again:'ફરી બતાવો|फिर दिखाएँ|Show again',seconds:'સેકન્ડ|सेकंड|sec',fromMake:'ડિઝાઇનમાં પાછા|डिज़ाइन पर वापस|Back to my design',
+library:'બ્લોક સંગ્રહ|ब्लॉक संग्रह|Block library',
+libSub:'બ્લોક પર ટેપ કરીને તમારી ટ્રેમાં ઉમેરો અથવા કાઢો.|ब्लॉक पर टैप करके अपनी ट्रे में जोड़ें या हटाएँ।|Tap a block to add it to your tray, or take it out.',
+done:'પૂરું|हो गया|Done',inTray:'ટ્રેમાં|ट्रे में|In tray',myTray:'મારી ટ્રે|मेरी ट्रे|My tray',
+blockSize:'બ્લોકનું માપ|ब्लॉक का माप|Block size',sz_s:'નાનો|छोटा|Small',sz_m:'મધ્યમ|मध्यम|Medium',sz_l:'મોટો|बड़ा|Large',sz_xl:'ખૂબ મોટો|बहुत बड़ा|Very large',
+turnQ:'બ્લોક કેટલો ફેરવવો?|ब्लॉक कितना घुमाएँ?|How much to turn the block?',
+turnPat:'ફેરવવાની રીત|घुमाने का तरीका|Turning pattern',tp_same:'બધા સરખા|सब एक जैसे|All the same',tp_alt:'એક છોડીને ઊંધો|एक छोड़कर उल्टा|Every other upside down',tp_step:'દરેક ફેરવેલો|हर एक घुमा हुआ|Each one turned',tp_mirror:'અરીસા જેવું|दर्पण जैसा|Mirrored',
+altColour:'બીજો રંગ, વારાફરતી|दूसरा रंग, बारी-बारी से|Second colour, taking turns',
+borderOpts:'કિનારી|किनारी|Border',bEdges:'કઈ બાજુ?|कौन-सी तरफ़?|Which sides?',be_all:'ચારે બાજુ|चारों तरफ़|All four sides',be_tb:'ઉપર અને નીચે|ऊपर और नीचे|Top and bottom',be_lr:'ડાબે અને જમણે|बाएँ और दाएँ|Left and right',
+bWidth:'કિનારી કેટલી પહોળી?|किनारी कितनी चौड़ी?|How wide is the border?',bInset:'કિનારથી કેટલી દૂર?|किनारे से कितनी दूर?|How far from the edge?',bi_0:'કિનારે જ|किनारे पर|At the edge',bi_1:'થોડી અંદર|थोड़ा अंदर|A little in',bi_2:'વધુ અંદર|और अंदर|Further in',
+bRows:'કેટલી હાર?|कितनी पंक्तियाँ?|How many rows?',br_1:'એક હાર|एक पंक्ति|One row',br_2:'બે હાર|दो पंक्तियाँ|Two rows',
+bCorner:'ખૂણામાં બ્લોક|कोने में ब्लॉक|Corner block',bFace:'છાપ કઈ તરફ?|छाप किस ओर?|Which way does it face?',bf_in:'અંદર તરફ|अंदर की ओर|Inwards',bf_out:'બહાર તરફ|बाहर की ओर|Outwards',
+smaller:'નાનું|छोटा|Smaller',bigger:'મોટું|बड़ा|Bigger',sizePct:'માપ {n}%|माप {n}%|Size {n}%',
 attribution:'Traditional Batik block patterns courtesy of artisan Shakil Bhai, Kutch, India. Co-designed by Shakil Bhai, Jai Hong, and Suhani Gupta for Craft Systems, RISD Fall 2026. Intended for educational and non-commercial use only. Permission from the artisan and agreement with the student co-designers must be obtained prior to external distribution, reproduction, or commercial application.'
 };
 const LIX={gu:0,hi:1,en:2},LNAME={gu:'ગુજરાતી',hi:'हिन्दी',en:'English'},LSUB={gu:'Gujarati',hi:'Hindi',en:''};
@@ -690,7 +744,7 @@ const IDB={p:null,open(){if(this.p)return this.p;this.p=new Promise(res=>{try{co
   async set(k,v){const db=await this.open();if(!db)return false;return new Promise(res=>{try{const tx=db.transaction('f','readwrite');tx.objectStore('f').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})},
   async del(k){const db=await this.open();if(!db)return;return new Promise(res=>{try{const tx=db.transaction('f','readwrite');tx.objectStore('f').delete(k);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){res()}})},
   async clear(){const db=await this.open();if(!db)return;return new Promise(res=>{try{const tx=db.transaction('f','readwrite');tx.objectStore('f').clear();tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){res()}})}};
-const PF=Object.assign({lang:null,big:false,still:false,voice:true,more:false,tut:false,favB:[],recent:[],perm:'me',artisan:''},LS.get('aw.prefs',{}));
+const PF=Object.assign({lang:null,big:false,still:false,voice:true,more:false,tut:false,favB:[],tray:null,recent:[],perm:'me',artisan:''},LS.get('aw.prefs',{}));
 const savePF=()=>LS.set('aw.prefs',PF);
 let SESSION=LS.get('aw.session',null),DS=LS.get('aw.designs',[]),DEL=LS.get('aw.deleted',[]),UB=LS.get('aw.blocks',[]),SM=LS.get('aw.samples',[]),COLS=LS.get('aw.cols',[]);
 let DR=LS.get('aw.draft',null);
@@ -705,12 +759,12 @@ function crackP(c){return Object.assign({pull:0,bleed:.3},OPEN[c.open],{density:
 const CLOTHS={square:[50,50],small:[45,60],stole:[200,56],scarf:[180,70],large:[250,110]};
 const CLOTHC=[['#F2EDE0','c_nat'],['#FAF8F2','c_white'],['#EFE3BE','c_yel'],['#DEDFDB','c_grey'],['#DCE4EF','c_blue']];
 const DYES=[['#26386b','dy_indigo'],['#5b7bb5','dy_lind'],['#8e2f2a','dy_madder'],['#5c1f30','dy_maroon'],['#a5562e','dy_rust'],['#c99a2e','dy_turmeric'],['#6b6738','dy_olive'],['#26262b','dy_black'],['#1f5f63','dy_teal'],['#6f7178','dy_grey']];
-const INKS=['#2b2a2f','#8e2f2a','#26386b','#a5562e','#6b6738'];
+const INKS=['#2b2a2f','#8e2f2a','#26386b','#a5562e','#6b6738','#1f5f63','#5c1f30','#c99a2e'];
 function foldPreset(id,A){const acc=A>1?0:90;return({none:[],half:[{angle:A>1?0:90,pos:.5}],quarters:[{angle:90,pos:.5},{angle:0,pos:.5}],accordion:[{angle:acc,pos:.5},{angle:acc,pos:.5},{angle:acc,pos:.5}],
   diag:[{angle:45,pos:.5}],corner:[{angle:90,pos:.5},{angle:0,pos:.5},{angle:45,pos:.5}],multi:[{angle:90,pos:.5},{angle:0,pos:.5},{angle:90,pos:.5},{angle:0,pos:.5}]}[id]||[]).map(f=>({...f,flip:false}))}
 const FOLDS=['half','quarters','accordion','diag','corner','multi','none'];
 function newDesign(){const d={v:1,name:'',cloth:{preset:'stole',w:200,h:56,color:'#F2EDE0',unit:'cm',weave:.5},prints:[],repeat:null,border:null,
-  cur:{b:'d-diamond',mode:'wax',color:'#2b2a2f',gap:1},fold:{preset:'quarters',folds:[]},
+  cur:{b:'d-diamond',mode:'wax',color:'#2b2a2f',gap:1,s:1,rot:0,turn:'same',color2:null},fold:{preset:'quarters',folds:[]},
   wax:{tab:'dip',dip:{on:true,depth:1,side:'bottom'},paint:[],thick:1,cond:1,p:{thickness:THICK[1],brittle:COND[1]}},
   crack:{open:'gentle',amount:1,width:1,pieces:1,cuts:[],taps:[],kept:false,p:null},colours:[{c:'#26386b',depth:2}],seed:rs(),chaos:.2,compression:.5};
   d.fold.folds=foldPreset('quarters',d.cloth.h/d.cloth.w);d.crack.p=crackP(d.crack);return d}
@@ -856,7 +910,7 @@ function overlay(){const ov=$('#ov'),oc=$('#ovc');if(!ov||!S.last)return;const d
   oc.width=1;oc.height=1;
   if(S.step==='fold'&&!S.folded){const{W,H,G}=S.last,m=G.map;oc.width=W;oc.height=H;const g=oc.getContext('2d'),im=g.createImageData(W,H),dd=im.data,th=1.3*W/($('#cloth').clientWidth||W)/W,c=hex2rgb(getComputedStyle(document.body).color.startsWith('rgb(243')?'#F3EFDF':'#1738C5');
     for(let i=0;i<W*H;i++)if(m.cd[i]<th){dd[i*4]=c[0]*255;dd[i*4+1]=c[1]*255;dd[i*4+2]=c[2]*255;dd[i*4+3]=235}g.putImageData(im,0,0)}
-  if((S.step==='print'||(S.step==='wax'&&d.wax.tab==='print'))&&S.sel>=0&&d.prints[S.sel]){const p=d.prints[S.sel],B=ENG.BLK[p.b];if(B){const k=1/d.cloth.w,w=B.w*k,hh=B.h*k;
+  if((S.step==='print'||(S.step==='wax'&&d.wax.tab==='print'))&&S.sel>=0&&d.prints[S.sel]){const p=d.prints[S.sel],B=ENG.BLK[p.b];if(B){const k=1/d.cloth.w,w=B.w*k*(p.s||1)*(p.sx||1),hh=B.h*k*(p.s||1);
     h+=`<g transform="translate(${p.x*k} ${p.y*k}) rotate(${p.r||0})"><rect x="${-w/2-.006}" y="${-hh/2-.006}" width="${w+.012}" height="${hh+.012}" fill="none" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/></g>`}}
   ov.innerHTML=h}
 
@@ -885,10 +939,10 @@ function bindCloth(){const el=$('#cloth');let st=null;
 }
 function liveLine(pts){const ov=$('#ov');let l=ov.querySelector('.live');if(!l){l=document.createElementNS('http://www.w3.org/2000/svg','polyline');l.setAttribute('class','live');l.setAttribute('fill','none');l.setAttribute('stroke-linecap','round');l.setAttribute('stroke-linejoin','round');ov.appendChild(l)}
   const paint=S.step==='wax';l.setAttribute('stroke',paint?(S.erase?'#F3EFDF':'rgba(230,212,150,.85)'):'#4a3a22');l.setAttribute('stroke-width',paint?[.02,.045,.09][S.brush]:.006);l.setAttribute('points',pts.map(p=>p.join(',')).join(' '))}
-function hitPrint(p){const d=D(),k=d.cloth.w;for(let i=d.prints.length-1;i>=0;i--){const pr=d.prints[i],B=ENG.BLK[pr.b];if(!B)continue;const a=-(pr.r||0)*Math.PI/180,dx=p[0]*k-pr.x,dy=p[1]*k-pr.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<=B.w/2&&Math.abs(ly)<=B.h/2)return i}return-1}
+function hitPrint(p){const d=D(),k=d.cloth.w;for(let i=d.prints.length-1;i>=0;i--){const pr=d.prints[i],B=ENG.BLK[pr.b];if(!B)continue;const a=-(pr.r||0)*Math.PI/180,dx=p[0]*k-pr.x,dy=p[1]*k-pr.y,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);const sc=pr.s||1;if(Math.abs(lx)<=B.w*sc/2&&Math.abs(ly)<=B.h*sc/2)return i}return-1}
 function stampAt(p,force){const d=D(),c=d.cur,k=d.cloth.w;if(!ENG.BLK[c.b])return;const mode=force||c.mode;
-  pressAnim(p,c.b);commit(dd=>{dd.prints.push({b:c.b,x:+(p[0]*k).toFixed(2),y:+(p[1]*k).toFixed(2),r:0,mode,color:c.color})});S.sel=-1;tutDone(1)}
-function pressAnim(p,b){if(reduced())return;const d=D(),B=ENG.BLK[b],k=1/d.cloth.w,w=B.w*k,h=B.h*k,ov=$('#ov');
+  pressAnim(p,c.b);commit(dd=>{dd.prints.push({b:c.b,x:+(p[0]*k).toFixed(2),y:+(p[1]*k).toFixed(2),r:c.rot||0,s:c.s||1,mode,color:c.color})});S.sel=-1;tutDone(1)}
+function pressAnim(p,b){if(reduced())return;const d=D(),B=ENG.BLK[b],k=(d.cur.s||1)/d.cloth.w,w=B.w*k,h=B.h*k,ov=$('#ov');
   const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=`<rect x="${p[0]-w/2}" y="${p[1]-h/2}" width="${w}" height="${h}" fill="var(--ink)" opacity=".85"/><rect x="${p[0]-w*.18}" y="${p[1]-h/2-h*.45}" width="${w*.36}" height="${h*.45}" fill="var(--ink)" opacity=".85"/>`;ov.appendChild(g);
   g.animate([{transform:`translate(0px,${-h*1.2}px)`,opacity:0},{transform:'translate(0,0)',opacity:1,offset:.55},{transform:'translate(0,0)',opacity:0}],{duration:420,easing:'ease-in'}).onfinish=()=>g.remove()}
 
@@ -917,7 +971,7 @@ const MINI=new Map(),MQ=[];let mBusy=false;
 function swatchDesign(d){const s=clone(d);s.cloth={...s.cloth,w:50,h:50};s.prints=[];s.border=null;s.crack.cuts=[];s.crack.taps=[];s.fold.folds=s.fold.folds.length?foldPreset('quarters',1):[];return s}
 function mini(d,mode,crop=1,px=14000){const key=hashS(JSON.stringify([d,mode,crop,px]));if(!MINI.has(key)&&!MQ.find(q=>q.key===key))MQ.push({key,d,mode,crop,px});runMini();
   return`<img class="ill" data-mk="${key}" alt="" ${MINI.has(key)?`src="${MINI.get(key)}"`:''} style="background:color-mix(in srgb,var(--ink) 8%,var(--paper))">`}
-function runMini(){if(mBusy||!MQ.length)return;mBusy=true;setTimeout(()=>{const q=MQ.shift();try{const A=q.d.cloth.h/q.d.cloth.w,c=document.createElement('canvas');ENG.compose(q.d,c,q.px/(q.crop*q.crop),q.mode,{cracks:true});
+function runMini(){if(mBusy||!MQ.length)return;mBusy=true;setTimeout(()=>{let q=MQ.shift();while(q&&!document.querySelector(`img[data-mk="${q.key}"]`))q=MQ.shift();if(!q){mBusy=false;return}try{const A=q.d.cloth.h/q.d.cloth.w,c=document.createElement('canvas');ENG.compose(q.d,c,q.px/(q.crop*q.crop),q.mode,{cracks:true});
     const o=document.createElement('canvas');o.width=o.height=120;const g=o.getContext('2d');let sw=c.width*q.crop,sh=sw;if(A<1||sh>c.height){sh=Math.min(c.height,c.width)*q.crop;sw=sh}
     g.fillStyle='#F3EFDF';g.fillRect(0,0,120,120);if(q.crop===1){const s=Math.min(120/c.width,120/c.height);g.drawImage(c,(120-c.width*s)/2,(120-c.height*s)/2,c.width*s,c.height*s)}else g.drawImage(c,(c.width-sw)/2,(c.height-sh)/2,sw,sh,0,0,120,120);
     const url=o.toDataURL();MINI.set(q.key,url);if(MINI.size>300)MINI.delete(MINI.keys().next().value);$$(`img[data-mk="${q.key}"]`).forEach(i=>i.src=url)}catch(e){console.warn(e)}mBusy=false;runMini()},16)}
@@ -942,8 +996,13 @@ function tools(){if(!DR||!$('#tbody'))return;const s=S.step;$('#sayt').textConte
 const moreBtn=()=>`<button class="btn flat wide" data-act="more" aria-expanded="${PF.more}" style="margin-top:1.6rem;justify-content:space-between">${t('more')} ${ic(PF.more?'minus':'plus')}</button>`;
 const lbl=(k,i)=>`<h3 class="lbl">${i?ic(i):''}${t(k)}</h3>`;
 const sq=(c,w=48)=>`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" fill="${c}" style="stroke:var(--ink)" stroke-width="2.5"/></svg>`;
-function blockTray(cur,act='blk'){const fav=allBlocks().filter(b=>PF.favB.includes(b.id)),rest=allBlocks().filter(b=>!PF.favB.includes(b.id));
-  return`<div class="tray">${[...fav,...rest].map(b=>opt(`data-act="${act}" data-v="${b.id}"`,cur===b.id,blockCanvas(b.id),nm(b),b.user?'':t('demo'))).join('')}<button class="opt" data-go="addblock">${big('plus','ill')}<span>${t('addBlock')}</span></button></div>`}
+const trayIds=()=>PF.tray||ENG.ORIG;
+function blockTray(cur,act='blk'){const ids=trayIds(),list=allBlocks().filter(b=>b.user||ids.includes(b.id)||b.id===cur),fav=list.filter(b=>PF.favB.includes(b.id)),rest=list.filter(b=>!PF.favB.includes(b.id));
+  return`<div class="tray">${[...fav,...rest].map(b=>opt(`data-act="${act}" data-v="${b.id}"`,cur===b.id,blockCanvas(b.id),nm(b),b.user?'':t('demo'))).join('')}<button class="opt" data-act="lib" aria-expanded="${!!S.lib}">${big('book','ill')}<span>${t('library')}</span></button><button class="opt" data-go="addblock">${big('plus','ill')}<span>${t('addBlock')}</span></button></div>`}
+function libraryUI(){const ids=trayIds(),cat=S.lcat||'all',list=allBlocks().filter(b=>!b.user&&(cat==='all'||b.cat===cat));
+  return`<div class="libx" style="border:3px solid var(--ink);border-radius:var(--r);padding:.8rem;margin-bottom:.6rem"><div class="row" style="justify-content:space-between;margin-bottom:.6rem"><h3 class="lbl" style="margin:0">${ic('book')} ${t('library')}</h3><button class="btn pri" data-act="lib">${ic('check')} ${t('done')}</button></div>
+   <p class="note-s" style="margin-bottom:.7rem">${t('libSub')}</p><div class="chips" style="margin-bottom:.8rem">${['all','flower','shape','border','corner','other'].map(c=>`<button class="chip" data-act="lcat" data-v="${c}" aria-pressed="${cat===c}">${t('cat_'+c)}</button>`).join('')}</div>
+   <div class="opts">${list.map(b=>opt(`data-act="trayT" data-v="${b.id}"`,ids.includes(b.id),blockCanvas(b.id),nm(b),`${b.w}×${b.h} cm`)).join('')}</div><p class="note-s" style="margin-top:.6rem">${t('demoNote')}</p></div>`}
 
 /* cloth */
 TP.cloth=()=>{const d=D(),c=d.cloth;return lbl('l_shape')+`<div class="opts two">${Object.entries(CLOTHS).map(([k,[w,h]])=>opt(`data-act="cloth" data-v="${k}"`,c.preset===k,clothIll(Math.max(w,h),Math.min(w,h)),t('cl_'+k),`${w} × ${h} cm`)).join('')}${opt('data-act="cloth" data-v="custom"',c.preset==='custom',big('pencil','ill'),t('cl_custom'))}</div>
@@ -954,16 +1013,34 @@ TP.cloth=()=>{const d=D(),c=d.cloth;return lbl('l_shape')+`<div class="opts two"
 
 /* print */
 const curArr=d=>d.border?'border':d.repeat?d.repeat.arr:'free';
-function arrDemo(arr,gap){const d=newDesign();d.cloth={...d.cloth,preset:'square',w:50,h:50};d.fold.folds=[];d.wax.dip.on=false;const b=D().cur.b,o={b,mode:'ink',color:'#26386b'};
-  if(arr==='free')d.prints=[[14,16],[34,22],[24,38]].map(([x,y])=>({...o,x,y,r:0}));else if(arr==='border')d.border=o;else d.repeat={...o,arr,gap:gap??1};return d}
-TP.print=()=>{const d=D(),c=d.cur,arr=curArr(d);
-  return lbl('blocks')+blockTray(c.b)+lbl('howPrint')+`<div class="opts two">${opt('data-act="pmode" data-v="wax"',c.mode==='wax',`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" style="fill:var(--ink)"/><path d="M24 11l13 13-13 13-13-13z" fill="url(#hatch)" style="stroke:var(--paper)" stroke-width="2"/></svg>`,t('waxPrint'),t('waxPrintSub'))}${opt('data-act="pmode" data-v="ink"',c.mode==='ink',`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.5"/><path d="M24 11l13 13-13 13-13-13z" fill="${c.color}"/></svg>`,t('inkPrint'),t('inkPrintSub'))}</div>
-  ${c.mode==='ink'?lbl('inkColour')+`<div class="opts">${INKS.map(h=>opt(`data-act="ink" data-v="${h}"`,c.color===h,sq(h),'')).join('')}</div>`:''}
-  ${lbl('arrangement')}<div class="opts three">${['free','rows','stagger','diag','circle','border'].map(a=>opt(`data-act="arr" data-v="${a}"`,arr===a,mini(arrDemo(a),'plain',1,9000),t('a_'+a))).join('')}</div>
-  ${d.repeat?lbl('spacing')+`<div class="opts three">${[0,1,2].map(g=>opt(`data-act="gap" data-v="${g}"`,(d.repeat.gap??1)===g,mini(arrDemo(d.repeat.arr,g),'plain',1,9000),t(['g_close','g_mid','g_far'][g]))).join('')}</div>`:''}
-  <p class="note-s" style="margin-top:1.2rem">${t('dragMove')}</p>
-  ${d.prints.length||d.repeat||d.border?`<button class="btn wide flat" data-act="clearPrints" style="margin-top:1rem">${ic('trash')} ${t('clearPrints')}</button>`:''}`};
-SB.print=()=>S.sel>=0?`<span class="btn" style="box-shadow:none;pointer-events:none">${t('selStamp')}</span><button class="btn" data-act="rot" data-d="-15">${ic('rotl')}<span class="lb">${t('rotL')}</span></button><button class="btn" data-act="rot" data-d="15">${ic('rotr')}<span class="lb">${t('rotR')}</span></button><button class="btn" data-act="delPrint">${ic('trash')}<span class="lb">${t('remove')}</span></button>`:'';
+function arrDemo(arr,gap,x={}){const d=newDesign();d.cloth={...d.cloth,preset:'square',w:50,h:50};d.fold.folds=[];d.wax.dip.on=false;const c=D().cur,o={b:c.b,mode:'ink',color:c.mode==='ink'?c.color:'#26386b'};
+  if(arr==='free')d.prints=[[14,16],[34,22],[24,38]].map(([xx,y])=>({...o,x:xx,y,r:c.rot||0,s:c.s||1,...x}));else if(arr==='border'){const B0=D().border||{};d.border={...o,s:B0.s??1,edges:B0.edges,inset:B0.inset,rows:B0.rows,corner:B0.corner,face:B0.face,color2:B0.color2,...x}}
+  else{const R0=D().repeat||{};d.repeat={...o,arr,gap:gap??1,s:R0.s??c.s??1,rot:R0.rot??c.rot??0,turn:R0.turn,color2:R0.color2,...x}}return d}
+const SIZES=[.6,1,1.5,2.2],ANGS=[0,45,90,180];
+const bview=(id,pct,rot=0,fx=0)=>`<span class="ill" style="display:grid;place-items:center;overflow:hidden"><canvas class="bimg" data-b="${id}" width="96" height="96" style="width:${pct}%;height:${pct}%;transform:rotate(${rot}deg) scaleX(${fx?-1:1})"></canvas></span>`;
+const csw=(h,on,act)=>opt(`data-act="${act}" data-v="${h}"`,on,h?sq(h):`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.5"/><path d="M9 39L39 9" style="stroke:var(--ink)" stroke-width="2.5"/></svg>`,h?'':t('none'));
+TP.print=()=>{const d=D(),c=d.cur,arr=curArr(d),R=d.repeat,Bd=d.border,sel=S.sel>=0?d.prints[S.sel]:null,curS=(sel?sel.s:R?R.s:c.s)??1,curR=(sel?sel.r:R?R.rot:c.rot)??0,more=PF.more;
+  let h=lbl('blocks')+(S.lib?libraryUI():'')+blockTray(c.b)+lbl('howPrint')+`<div class="opts two">${opt('data-act="pmode" data-v="wax"',c.mode==='wax',`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" style="fill:var(--ink)"/><path d="M24 11l13 13-13 13-13-13z" fill="url(#hatch)" style="stroke:var(--paper)" stroke-width="2"/></svg>`,t('waxPrint'),t('waxPrintSub'))}${opt('data-act="pmode" data-v="ink"',c.mode==='ink',`<svg class="ill" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" style="fill:var(--paper);stroke:var(--ink)" stroke-width="2.5"/><path d="M24 11l13 13-13 13-13-13z" fill="${c.color}"/></svg>`,t('inkPrint'),t('inkPrintSub'))}</div>`;
+  if(c.mode==='ink'){h+=lbl('inkColour')+`<div class="opts">${INKS.map(x=>csw(x,(sel?sel.color:c.color)===x,'ink')).join('')}</div>`;
+    if(R||Bd){const c2=(R||Bd).color2||null;h+=lbl('altColour')+`<div class="opts">${[null,...INKS.filter(x=>x!==c.color)].map(x=>csw(x,c2===x,'ink2')).join('')}</div>`}}
+  h+=lbl('arrangement')+`<div class="opts three">${['free','rows','stagger','diag','circle','border'].map(a=>opt(`data-act="arr" data-v="${a}"`,arr===a,mini(arrDemo(a),'plain',1,9000),t('a_'+a))).join('')}</div>`;
+  if(R)h+=lbl('spacing')+`<div class="opts three">${[0,1,2].map(g=>opt(`data-act="gap" data-v="${g}"`,(R.gap??1)===g,mini(arrDemo(R.arr,g),'plain',1,9000),t(['g_close','g_mid','g_far'][g]))).join('')}</div>`;
+  if(Bd){const ex=(o)=>mini(arrDemo('border',1,o),'plain',1,9000);
+    h+=`<div style="border-top:3px solid var(--ink);margin-top:1.6rem;padding-top:.2rem">${lbl('borderOpts','border')}</div>`+lbl('bEdges')+`<div class="opts three">${['all','tb','lr'].map(e=>opt(`data-act="bed" data-v="${e}"`,(Bd.edges||'all')===e,ex({edges:e}),t('be_'+e))).join('')}</div>`
+     +lbl('bWidth')+`<div class="opts three">${[.7,1,1.4].map((v,i)=>opt(`data-act="bw" data-v="${v}"`,Math.abs((Bd.s??1)-v)<.01,ex({s:v}),t(['sz_s','sz_m','sz_l'][i]))).join('')}</div>`
+     +lbl('bInset')+`<div class="opts three">${[0,1,2].map(i=>opt(`data-act="bin" data-v="${i}"`,(Bd.inset??0)===i,ex({inset:i}),t('bi_'+i))).join('')}</div>`
+     +lbl('bRows')+`<div class="opts three">${[1,2].map(i=>opt(`data-act="brow" data-v="${i}"`,(Bd.rows||1)===i,ex({rows:i}),t('br_'+i))).join('')}</div>`
+     +lbl('bFace')+`<div class="opts three">${['in','out'].map(f=>opt(`data-act="bface" data-v="${f}"`,(Bd.face||'in')===f,ex({face:f}),t('bf_'+f))).join('')}</div>`
+     +((Bd.edges||'all')==='all'?lbl('bCorner')+`<div class="tray"><button class="opt" data-act="bcor" data-v="" aria-pressed="${!Bd.corner}">${tick()}${big('x','ill')}<span>${t('none')}</span></button>${allBlocks().filter(b=>b.cat==='corner'||b.id===Bd.corner).map(b=>opt(`data-act="bcor" data-v="${b.id}"`,Bd.corner===b.id,blockCanvas(b.id),nm(b))).join('')}</div>`:'')}
+  if(!Bd||sel||R||arr==='free'){h+=lbl('blockSize')+`<div class="opts">${SIZES.map((v,i)=>opt(`data-act="psize" data-v="${v}"`,Math.abs(curS-v)<.01,bview(c.b,28*v+10),t(['sz_s','sz_m','sz_l','sz_xl'][i]))).join('')}</div>`
+    +lbl('turnQ')+`<div class="opts">${ANGS.map(a=>opt(`data-act="prot" data-v="${a}"`,((curR%360)+360)%360===a,bview(c.b,62,a),a+'°')).join('')}</div>`;
+    if(R)h+=lbl('turnPat')+`<div class="opts">${['same','alt','step','mirror'].map(k=>opt(`data-act="pturn" data-v="${k}"`,(R.turn||'same')===k,mini(arrDemo('rows',0,{turn:k,arr:'rows',s:.9}),'plain',1,9000),t('tp_'+k))).join('')}</div>`;
+    if(more)h+=`<div class="more"><div class="row" style="gap:1.4rem"><div><div class="slab">${t('blockSize')}</div><div class="stepper"><button data-act="psizeStep" data-d="-.1" aria-label="${t('smaller')}">${ic('minus')}</button><input readonly value="${Math.round(curS*100)}%" aria-label="${t('blockSize')}"><button data-act="psizeStep" data-d=".1" aria-label="${t('bigger')}">${ic('plus')}</button></div></div>
+     <div><div class="slab">${t('turnQ')}</div><div class="stepper"><button data-act="protStep" data-d="-15" aria-label="${t('rotL')}">${ic('rotl')}</button><input readonly value="${Math.round(curR)}°" aria-label="${t('turnQ')}"><button data-act="protStep" data-d="15" aria-label="${t('rotR')}">${ic('rotr')}</button></div></div></div></div>`}
+  h+=moreBtn()+`<p class="note-s" style="margin-top:1.2rem">${t('dragMove')}</p>`;
+  if(d.prints.length||R||Bd)h+=`<button class="btn wide flat" data-act="clearPrints" style="margin-top:1rem">${ic('trash')} ${t('clearPrints')}</button>`;
+  return h};
+SB.print=()=>S.sel>=0?`<span class="btn" style="box-shadow:none;pointer-events:none">${t('selStamp')}</span><button class="btn" data-act="rot" data-d="-15">${ic('rotl')}<span class="lb">${t('rotL')}</span></button><button class="btn" data-act="rot" data-d="15">${ic('rotr')}<span class="lb">${t('rotR')}</span></button><button class="btn" data-act="size" data-d="-.15" aria-label="${t('smaller')}">${ic('minus')}</button><button class="btn" data-act="size" data-d=".15" aria-label="${t('bigger')}">${ic('plus')}</button><button class="btn" data-act="delPrint">${ic('trash')}<span class="lb">${t('remove')}</span></button>`:'';
 
 /* fold */
 const ANG=[[90,'dirV'],[0,'dirH'],[45,'dirD1'],[135,'dirD2']];
@@ -1024,6 +1101,8 @@ function bindTools(){const m=$('#mixc');if(m)m.onchange=()=>setDye(m.value);
 function dipAnim(dp){commit(d=>{d.wax.dip.on=true;d.wax.dip.depth=dp},{noStage:true});drawStage()}
 function refold(d){d.fold.folds=foldPreset(d.fold.preset==='custom'?'quarters':d.fold.preset,d.cloth.h/d.cloth.w);if(d.fold.preset==='custom')d.fold.preset='quarters'}
 function setDye(h){const k=Math.min(S.stage,D().colours.length-1);commit(d=>d.colours[k].c=h);PF.recent=[h,...PF.recent.filter(x=>x!==h)].slice(0,6);if(DYES.some(x=>x[0]===h))PF.recent=PF.recent.filter(x=>!DYES.some(y=>y[0]===x));savePF();dyeIn();tools();tutDone(4)}
+
+function setPP(k,v){commit(d=>{d.cur[k]=v;const sel=d.prints[S.sel];if(sel){sel[k==='rot'?'r':k]=v;return}if(d.repeat)d.repeat[k]=v})}
 
 /* ================= reveal / save ================= */
 V.reveal=()=>`<section class="make rv"><nav class="steps">${[...STEPS,'reveal'].map(s=>`<button class="step ${s==='reveal'?'on':'done'}" data-act="step" data-s="${s}" ${s==='reveal'?'aria-current="step"':''}>${ic(STEPIC[s])}<span class="lb">${t('st_'+s)}</span>${tick()}</button>`).join('')}</nav>
@@ -1205,11 +1284,20 @@ const ACT={
  ccol:e=>commit(d=>d.cloth.color=e.dataset.v),weave:e=>commit(d=>d.cloth.weave=+e.dataset.v),
  blk:e=>commit(d=>{d.cur.b=e.dataset.v;if(d.repeat)d.repeat.b=d.cur.b;if(d.border)d.border.b=d.cur.b;if(S.sel>=0&&d.prints[S.sel])d.prints[S.sel].b=d.cur.b}),
  pmode:e=>commit(d=>{d.cur.mode=e.dataset.v;for(const o of[d.repeat,d.border])if(o)o.mode=d.cur.mode}),
- ink:e=>commit(d=>{d.cur.color=e.dataset.v;for(const o of[d.repeat,d.border])if(o)o.color=d.cur.color}),
- arr:e=>commit(d=>{const a=e.dataset.v,c=d.cur,o={b:c.b,mode:c.mode,color:c.color};d.repeat=null;d.border=null;if(a==='border')d.border=o;else if(a!=='free')d.repeat={...o,arr:a,gap:c.gap??1}}),
+ ink:e=>commit(d=>{const v=e.dataset.v;if(S.sel>=0&&d.prints[S.sel]){d.prints[S.sel].color=v;d.prints[S.sel].mode='ink';return}d.cur.color=v;for(const o of[d.repeat,d.border])if(o){o.color=v;if(o.color2===v)o.color2=null}}),
+ ink2:e=>commit(d=>{const v=e.dataset.v||null;d.cur.color2=v;for(const o of[d.repeat,d.border])if(o)o.color2=v}),
+ lib:()=>{S.lib=!S.lib;tools();if(S.lib)$('.libx')?.scrollIntoView({block:'nearest'})},lcat:e=>{S.lcat=e.dataset.v;tools()},
+ trayT:e=>{const id=e.dataset.v,ids=trayIds().slice(),i=ids.indexOf(id);if(i>=0)ids.splice(i,1);else ids.push(id);PF.tray=ids;savePF();if(i<0)ACT.blk(e);else tools()},
+ psize:e=>setPP('s',+e.dataset.v),psizeStep:e=>{const d=D(),sel=d.prints[S.sel],cur=(sel?sel.s:d.repeat?d.repeat.s:d.cur.s)??1;setPP('s',+clamp(cur+ +e.dataset.d,.3,3).toFixed(2))},
+ prot:e=>setPP('rot',+e.dataset.v),protStep:e=>{const d=D(),sel=d.prints[S.sel],cur=(sel?sel.r:d.repeat?d.repeat.rot:d.cur.rot)??0;setPP('rot',(cur+ +e.dataset.d+360)%360)},
+ pturn:e=>commit(d=>{d.cur.turn=e.dataset.v;if(d.repeat)d.repeat.turn=e.dataset.v}),
+ bed:e=>commit(d=>d.border.edges=e.dataset.v),bw:e=>commit(d=>d.border.s=+e.dataset.v),bin:e=>commit(d=>d.border.inset=+e.dataset.v),brow:e=>commit(d=>d.border.rows=+e.dataset.v),
+ bface:e=>commit(d=>d.border.face=e.dataset.v),bcor:e=>commit(d=>d.border.corner=e.dataset.v||null),
+ arr:e=>commit(d=>{const a=e.dataset.v,c=d.cur,o={b:c.b,mode:c.mode,color:c.color,color2:c.color2||null},B0=d.border;d.repeat=null;d.border=null;if(a==='border')d.border={...o,s:B0?.s??1,edges:B0?.edges||'all',inset:B0?.inset??0,rows:B0?.rows||1,corner:B0?.corner||null,face:B0?.face||'in'};else if(a!=='free')d.repeat={...o,arr:a,gap:c.gap??1,s:c.s??1,rot:c.rot??0,turn:c.turn||'same'}}),
  gap:e=>commit(d=>{d.repeat.gap=+e.dataset.v;d.cur.gap=+e.dataset.v}),
  clearPrints:()=>{S.sel=-1;commit(d=>{d.prints=[];d.repeat=null;d.border=null})},
  rot:e=>commit(d=>{const p=d.prints[S.sel];if(p)p.r=((p.r||0)+ +e.dataset.d)%360}),
+ size:e=>commit(d=>{const p=d.prints[S.sel];if(p)p.s=+clamp((p.s||1)+ +e.dataset.d,.3,3).toFixed(2)}),
  delPrint:()=>{const i=S.sel;S.sel=-1;commit(d=>d.prints.splice(i,1))},
  fold:e=>{const v=e.dataset.v;S.folded=false;commit(d=>{d.fold.preset=v;d.fold.folds=foldPreset(v,d.cloth.h/d.cloth.w)});tutDone(2)},
  nfold:e=>{S.folded=false;commit(d=>{const F=d.fold.folds;if(+e.dataset.d>0&&F.length<6){const l=F[F.length-1];F.push({angle:l?(l.angle+90)%180:90,pos:.5,flip:false})}else if(+e.dataset.d<0)F.pop();d.fold.preset='custom'})},
