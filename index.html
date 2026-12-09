@@ -12,9 +12,9 @@
 /* VOICE: a printing kit laid on a workshop table; bold, calm, unhurried; never childish.
    IDEA: every control is a physical object (cloth, block, pot, hands); choosing means picking up an object.
    PICTURE: the cloth itself, large, folding, cracking and taking dye under the finger.
-   COLOUR and TYPE: rust #C9632C and light mint #E2F2E6 only; Mukta Vaani / Mukta for Gujarati, Hindi and English, Instrument Serif for the wordmark.
+   COLOUR and TYPE: rust #A4441F and light mint #E2F2E6 only; Mukta Vaani / Mukta for Gujarati, Hindi and English, Instrument Serif for the wordmark.
    LAYOUT: one process strip, cloth first, one tool column, one obvious next step; offset print-registration edges on buttons. */
-:root{--b:#C9632C;--c:#E2F2E6;--ink:var(--b);--paper:var(--c);color-scheme:light;--r:6px;--top:4.4rem;
+:root{--b:#A4441F;--c:#E2F2E6;--ink:var(--b);--paper:var(--c);color-scheme:light;--r:6px;--top:4.4rem;
   --f:"Mukta Vaani","Noto Sans Gujarati","Mukta","Noto Sans Devanagari",system-ui,sans-serif}
 :root[data-theme=dark]{--ink:var(--c);--paper:var(--b);color-scheme:dark}
 html[lang=hi]{--f:"Mukta","Noto Sans Devanagari","Mukta Vaani",system-ui,sans-serif}
@@ -918,7 +918,7 @@ function drawStage(fast){const cl=$('#cloth');if(!cl||!DR)return;cancelAnimation
   S.last=ENG.compose(D(),$('#cv'),px,MODE[S.step],{cracks:S.step==='crack',reveal:S.reveal,dye:S.dye});overlay()})}
 function overlay(){const ov=$('#ov'),oc=$('#ovc');if(!ov||!S.last)return;const d=D(),A=d.cloth.h/d.cloth.w;let h='';
   oc.width=1;oc.height=1;
-  if(S.step==='fold'&&!S.folded){const{W,H,G}=S.last,m=G.map;oc.width=W;oc.height=H;const g=oc.getContext('2d'),im=g.createImageData(W,H),dd=im.data,th=1.3*W/($('#cloth').clientWidth||W)/W,c=hex2rgb(getComputedStyle(document.body).color.startsWith('rgb(226')?'#E2F2E6':'#C9632C');
+  if(S.step==='fold'&&!S.folded){const{W,H,G}=S.last,m=G.map;oc.width=W;oc.height=H;const g=oc.getContext('2d'),im=g.createImageData(W,H),dd=im.data,th=1.3*W/($('#cloth').clientWidth||W)/W,c=hex2rgb(getComputedStyle(document.body).color.startsWith('rgb(226')?'#E2F2E6':'#A4441F');
     for(let i=0;i<W*H;i++)if(m.cd[i]<th){dd[i*4]=c[0]*255;dd[i*4+1]=c[1]*255;dd[i*4+2]=c[2]*255;dd[i*4+3]=235}g.putImageData(im,0,0)}
   if((S.step==='print'||(S.step==='wax'&&d.wax.tab==='print'))&&S.sel>=0&&d.prints[S.sel]){const p=d.prints[S.sel],B=ENG.BLK[p.b];if(B){const k=1/d.cloth.w,w=B.w*k*(p.s||1)*(p.sx||1),hh=B.h*k*(p.s||1);
     h+=`<g transform="translate(${p.x*k} ${p.y*k}) rotate(${p.r||0})"><rect x="${-w/2-.006}" y="${-hh/2-.006}" width="${w+.012}" height="${hh+.012}" fill="none" stroke="var(--ink)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-dasharray="6 4"/></g>`}}
@@ -965,7 +965,7 @@ function playFold(toFolded,img,done){const cl=$('#cloth'),oc=$('#ovc'),cv=$('#cv
 function drawPieces(g,P,sc,img,dpr){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,g.canvas.width,g.canvas.height);const iw=img.width,ink=getComputedStyle(document.body).color;
   for(const p of P){g.save();g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0]*sc,q[1]*sc):g.moveTo(q[0]*sc,q[1]*sc));g.closePath();g.clip();const M=p.M;
     g.setTransform(sc*M[0]/iw,sc*M[1]/iw,sc*M[2]/iw,sc*M[3]/iw,sc*M[4],sc*M[5]);g.drawImage(img,0,0);g.setTransform(1,0,0,1,0,0);
-    if(p.back){g.fillStyle='rgba(201,99,44,.13)';g.fill()}g.restore();
+    if(p.back){g.fillStyle='rgba(164,68,31,.13)';g.fill()}g.restore();
     g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0]*sc,q[1]*sc):g.moveTo(q[0]*sc,q[1]*sc));g.closePath();g.strokeStyle=ink;g.lineWidth=2*dpr;g.stroke()}}
 function enterCrack(){const d=D();S.reveal=0;S.folded=false;const cv=$('#cv');if(!cv)return;
   const r=$('#cloth').getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),px=Math.min(r.width*r.height*dpr*dpr,isSmall()?300000:540000);
@@ -987,7 +987,7 @@ function runMini(){if(mBusy||!MQ.length)return;mBusy=true;setTimeout(()=>{let q=
     const url=o.toDataURL();MINI.set(q.key,url);if(MINI.size>300)MINI.delete(MINI.keys().next().value);$$(`img[data-mk="${q.key}"]`).forEach(i=>i.src=url)}catch(e){console.warn(e)}mBusy=false;runMini()},16)}
 function blockCanvas(id,size=96){const B=ENG.BLK[id];if(!B)return'';return`<canvas class="ill bimg" data-b="${id}" width="${size}" height="${size}"></canvas>`}
 function paintBlocks(root=document){const col=getComputedStyle(document.body).color;$$('canvas.bimg',root).forEach(c=>{const B=ENG.BLK[c.dataset.b];if(!B)return;const g=c.getContext('2d'),S0=c.width,s=S0*.82/Math.max(B.cv.width,B.cv.height);g.clearRect(0,0,S0,S0);
-  const tc=ENG.tinted(c.dataset.b,col.startsWith('rgb(226')?'#E2F2E6':'#C9632C');g.drawImage(tc,(S0-B.cv.width*s)/2,(S0-B.cv.height*s)/2,B.cv.width*s,B.cv.height*s)})}
+  const tc=ENG.tinted(c.dataset.b,col.startsWith('rgb(226')?'#E2F2E6':'#A4441F');g.drawImage(tc,(S0-B.cv.width*s)/2,(S0-B.cv.height*s)/2,B.cv.width*s,B.cv.height*s)})}
 const FDEMO=[];let fdT=0;
 function foldDemos(){FDEMO.length=0;$$('canvas.fdemo').forEach(c=>{const A=D().cloth.h/D().cloth.w,folds=c.dataset.f==='none'?[]:foldPreset(c.dataset.f,A);FDEMO.push({c,A,geo:ENG.computeFolds(folds,A,null,0)})});
   cancelAnimationFrame(fdT);const T0=performance.now(),ink=getComputedStyle(document.body).color;

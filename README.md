@@ -26,7 +26,7 @@ Other parts of the workshop:
 - **Help**: picture guides and a short practice run on a demo cloth that you can skip or replay.
 - **Settings**: language, larger text, less movement, spoken guidance, privacy, and preview screens for error and empty states.
 
-The interface uses two colours only: rust `#C9632C` on light mint `#E2F2E6`. Gujarati comes first, then Hindi, then English. "More control" adds finer options to the same design.
+The interface uses two colours only: rust `#A4441F` on light mint `#E2F2E6`. Gujarati comes first, then Hindi, then English. "More control" adds finer options to the same design.
 
 ## Honest limits of this prototype
 
