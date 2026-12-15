@@ -408,6 +408,7 @@ textarea.inp{padding:var(--s2) var(--s3);min-height:5rem}
 .sets h2{margin-bottom:var(--s3);display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-h)}
 .sets h2 .ic{width:18px;height:18px}
 .sets .wide{grid-column:1/-1}
+.gpair{display:flex;gap:6px;align-items:center;justify-content:center;width:100%}.gpair>*{flex:1 1 0;min-width:0;width:auto;max-width:50%;height:auto}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:var(--s2)}
 .fgrid.wmg{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr))}
 .fopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:var(--bw) solid var(--t3);border-radius:var(--r);background:none;color:var(--ink);padding:var(--s3)}
@@ -1677,7 +1678,7 @@ async function abSave(){AB.name=($('#abn').value||'').trim()||AB.name;const img=
   await ENG.loadBlock(b);ENG.bumpBlocks();AB=null;toast(t('blockSaved'));if(DR&&S.hist.some(h=>h.s==='make')){DR.d.cur.b=b.id;saveDraft();S.hist=S.hist.filter(h=>h.s!=='make'&&h.s!=='addblock');go('make',{},false);setStep('print')}else go('blocks',{},false)}
 
 /* ================= help & settings ================= */
-const GUIDES=[['g_stamp','say_print',()=>`<svg viewBox="0 0 400 290" style="width:100%;color:var(--ink)" aria-hidden="true">${artMake()}</svg>`],['g_fold','say_fold',()=>`<canvas class="fdemo" data-f="quarters" width="240" height="240" style="width:100%"></canvas>`],['g_wax','waxSeq',()=>WAXSEQ()],['g_crack','say_crack',()=>openIll('gentle').replace('class="ill','style="width:100%" class="ill')],['g_try','sameDiff',()=>`<div class="row" style="flex-wrap:nowrap">${big('shuffle')}${big('star')}</div>`],['g_undo','undo',()=>`<div class="row" style="flex-wrap:nowrap">${big('undo')}${big('redo')}</div>`],['g_save','saveThis',()=>big('stack')]];
+const GUIDES=[['g_stamp','say_print',()=>`<svg viewBox="0 0 400 290" style="width:100%;color:var(--ink)" aria-hidden="true">${artMake()}</svg>`],['g_fold','say_fold',()=>`<canvas class="fdemo" data-f="quarters" width="240" height="240" style="width:100%"></canvas>`],['g_wax','waxSeq',()=>WAXSEQ()],['g_crack','say_crack',()=>openIll('gentle').replace('class="ill','style="width:100%" class="ill')],['g_try','sameDiff',()=>`<div class="gpair">${big('shuffle')}${big('star')}</div>`],['g_undo','undo',()=>`<div class="gpair">${big('undo')}${big('redo')}</div>`],['g_save','saveThis',()=>big('stack')]];
 V.help=()=>`<section class="page"><div class="phead"><h1>${t('help')}</h1><button class="btn pri big" data-act="practice">${ic('play')} ${t('practice')}</button></div>
  <div class="guides">${GUIDES.map(([k,b,ill])=>`<div class="guide"><div>${ill()}</div><div><h2>${t(k)}</h2><p style="font-size:1.2rem;margin:.5rem 0 .8rem">${t(b)}</p>${spk(b)}</div></div>`).join('')}</div></section>`;
 AFTER.help=()=>{D()||(DR=DR);if(!D()){FDEMO.length=0;const c=$('canvas.fdemo');if(c){const A=1,geo=ENG.computeFolds(foldPreset('quarters',1),A,null,0);FDEMO.push({c,A,geo});animDemos()}}else foldDemos()};
