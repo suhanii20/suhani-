@@ -337,15 +337,19 @@ textarea.inp{padding:var(--s2) var(--s3);min-height:5rem}
 .recent{display:grid;grid-template-columns:repeat(auto-fill,minmax(8rem,1fr))}.recent button{border:0;background:none;padding:0;color:var(--ink);text-align:left;font-size:.76rem}
 .recent img{width:100%;height:5.5rem;object-fit:contain;background:var(--t1);display:block;margin-bottom:2px}
 .recent .none{font-size:var(--fs-s);padding:var(--s3) 0}
-.hlinks{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:var(--bw) solid var(--t3);align-self:start}
+.hlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:0;border-top:var(--bw) solid var(--t3);align-self:start}
 .hlinks button{display:flex;align-items:center;gap:var(--s3);min-height:56px;padding:var(--s2) var(--s1);border:0;border-bottom:var(--bw) solid var(--t3);background:none;color:var(--ink);text-align:left;font-weight:500}
-.hlinks button:nth-child(odd){border-right:var(--bw) solid var(--t3)}
-.hlinks button:nth-child(even){padding-left:var(--s4)}
+.hlinks button:not(:last-child){border-right:var(--bw) solid var(--t3)}
+.hlinks button:not(:first-child){padding-left:var(--s4)}
 .hlinks button:hover{background:var(--t1)}
 .hlinks .ic{width:24px;height:24px}
 .hlinks small{display:block;font-weight:400;font-size:.76rem}
 .hfirst{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;border:var(--bw) solid var(--t3);border-radius:var(--r);padding:var(--s3)}
 .hfirst .t{flex:1;font-weight:500;min-width:10rem}
+.hfirst.big{flex-direction:column;align-items:stretch;gap:var(--s4);border:var(--bw) solid var(--ink);border-radius:var(--r2);padding:var(--s5);background:var(--t1)}
+.hfirst.big .ft{display:flex;gap:var(--s4);align-items:flex-start}.hfirst.big .ft>.ic{width:40px;height:40px;flex:none}
+.hfirst.big h2{font-size:var(--fs-title);line-height:1.1;margin:0 0 var(--s2)}.hfirst.big p{margin:0;font-size:var(--fs-ui)}
+.hfirst.big .btn{width:100%;justify-content:center}
 @media(max-width:820px){.home{grid-template-columns:1fr;min-height:0}.hsteps{grid-template-columns:repeat(4,minmax(0,1fr))}.hnew svg.art{max-height:30vh}}
 
 /* ---------- collections ---------- */
@@ -917,7 +921,7 @@ clothPhotos:'અસલ કાપડના ફોટા|असली कपड़
 morePhotos:'બીજો ફોટો|और फ़ोटो|Another photo',note:'નોંધ|नोट|Note',linkTo:'કઈ ડિઝાઇન સાથે?|किस डिज़ाइन के साथ?|Which design does it go with?',none:'કોઈ નહીં|कोई नहीं|None',
 realCloth:'અસલ કાપડ|असली कपड़ा|Real cloth',digital:'સ્ક્રીન પરની ડિઝાઇન|स्क्रीन वाला डिज़ाइन|Digital design',noSamples:'હજી અસલ કાપડનો કોઈ ફોટો નથી.|अभी असली कपड़े की कोई फ़ोटो नहीं।|No photos of real cloth yet.',
 sampleN:'કાપડ {n}|कपड़ा {n}|Cloth {n}',realNote:'ફોટો અસલ કાપડનો છે; ડિઝાઇન સ્ક્રીન પર બનેલી છે.|फ़ोटो असली कपड़े की है; डिज़ाइन स्क्रीन पर बना है।|The photo is real cloth; the design was made on screen.',
-cat_all:'બધા|सभी|All',cat_drawn:'સુહાનીએ દોરેલા|सुहानी के बनाए|Drawn by Suhani',cat_traced:'ફોટા પરથી|फ़ोटो से|Traced from photos',cat_mine:'મેં ઉમેરેલા|मेरे जोड़े हुए|Added by me',skTrace:'કાપડના ફોટા પરથી આપમેળે બનાવેલો. હજુ હાથથી દોર્યો નથી.|कपड़े की फ़ोटो से अपने-आप बनाया गया। अभी हाथ से नहीं बनाया गया।|Traced automatically from the textile photo. Not yet drawn by hand.',cat_shakil:'શકીલભાઈના કાપડ પરથી|शकील भाई के कपड़ों से|From Shakil Bhai\'s textiles',skBy:'સ્ત્રોત: શકીલ અહમદ, કચ્છ, ગુજરાત, ભારત|स्रोत: शकील अहमद, कच्छ, गुजरात, भारत|Source: Shakil Ahmed, Kutch, Gujarat, India',skShort:'શકીલ અહમદ, કચ્છ|शकील अहमद, कच्छ|Shakil Ahmed, Kutch',skOrig:'મૂળ કાપડ|मूल कपड़ा|Original textile',skMotif:'મોટિફ|मोटिफ़|Motif',skNote:'મૂળ કાપડ શકીલ અહમદ, કચ્છ, ગુજરાત, ભારતે આપ્યું છે.|मूल कपड़ा शकील अहमद, कच्छ, गुजरात, भारत ने साझा किया।|Original textile shared by Shakil Ahmed, Kutch, Gujarat, India.',skGuess:'કયું કાપડ છે તે હજુ નક્કી કરવાનું છે.|कौन-सा कपड़ा है, यह अभी पक्का करना है।|Which textile this came from is still to be confirmed.',skAck:'All blocks come from textiles shared by Shakil Ahmed, Kutch, Gujarat, India. Nine were drawn by Suhani Gupta; the rest were traced automatically from the textile photos and have not yet been drawn by hand. Each block keeps a photo of its original textile as its source.',cat_fav:'મનપસંદ|पसंदीदा|Favourites',cat_flower:'ફૂલ|फूल|Flowers',cat_shape:'આકાર|आकार|Shapes',cat_border:'કિનારી|किनारा|Borders',cat_corner:'ખૂણા|कोने|Corners',cat_other:'બીજા|अन्य|Other',
+cat_all:'બધા|सभी|All',firstQ:'પહેલી વાર?|पहली बार?|First time here?',firstSub:'એક નાનું કાપડ સાથે બનાવીએ. દરેક પગલું બતાવીશું.|एक छोटा कपड़ा साथ में बनाएँ। हर कदम दिखाएँगे।|Make a small cloth together. Each step is shown.',pracShort:'અભ્યાસ|अभ्यास|Practice run',cat_drawn:'સુહાનીએ દોરેલા|सुहानी के बनाए|Drawn by Suhani',cat_traced:'ફોટા પરથી|फ़ोटो से|Traced from photos',cat_mine:'મેં ઉમેરેલા|मेरे जोड़े हुए|Added by me',skTrace:'કાપડના ફોટા પરથી આપમેળે બનાવેલો. હજુ હાથથી દોર્યો નથી.|कपड़े की फ़ोटो से अपने-आप बनाया गया। अभी हाथ से नहीं बनाया गया।|Traced automatically from the textile photo. Not yet drawn by hand.',cat_shakil:'શકીલભાઈના કાપડ પરથી|शकील भाई के कपड़ों से|From Shakil Bhai\'s textiles',skBy:'સ્ત્રોત: શકીલ અહમદ, કચ્છ, ગુજરાત, ભારત|स्रोत: शकील अहमद, कच्छ, गुजरात, भारत|Source: Shakil Ahmed, Kutch, Gujarat, India',skShort:'શકીલ અહમદ, કચ્છ|शकील अहमद, कच्छ|Shakil Ahmed, Kutch',skOrig:'મૂળ કાપડ|मूल कपड़ा|Original textile',skMotif:'મોટિફ|मोटिफ़|Motif',skNote:'મૂળ કાપડ શકીલ અહમદ, કચ્છ, ગુજરાત, ભારતે આપ્યું છે.|मूल कपड़ा शकील अहमद, कच्छ, गुजरात, भारत ने साझा किया।|Original textile shared by Shakil Ahmed, Kutch, Gujarat, India.',skGuess:'કયું કાપડ છે તે હજુ નક્કી કરવાનું છે.|कौन-सा कपड़ा है, यह अभी पक्का करना है।|Which textile this came from is still to be confirmed.',skAck:'All blocks come from textiles shared by Shakil Ahmed, Kutch, Gujarat, India. Nine were drawn by Suhani Gupta; the rest were traced automatically from the textile photos and have not yet been drawn by hand. Each block keeps a photo of its original textile as its source.',cat_fav:'મનપસંદ|पसंदीदा|Favourites',cat_flower:'ફૂલ|फूल|Flowers',cat_shape:'આકાર|आकार|Shapes',cat_border:'કિનારી|किनारा|Borders',cat_corner:'ખૂણા|कोने|Corners',cat_other:'બીજા|अन्य|Other',
 demo:'નમૂનો|नमूना|Demo',useBlock:'આ બ્લોક વાપરો|यह ब्लॉक इस्तेमाल करें|Use this block',size:'માપ|नाप|Size',artisan:'કારીગર|कारीगर|Artisan',
 demoNote:'આ બનાવટી નમૂનાના બ્લોક છે, અસલ પરંપરાગત બ્લોક નથી.|ये बनावटी नमूना ब्लॉक हैं, असली पारंपरिक ब्लॉक नहीं।|These are made-up demo blocks, not real traditional blocks.',
 ab_photo:'ફોટો|फ़ोटो|Photo',ab_crop:'કાપો|काटें|Crop',ab_shape:'છાપ|छाप|Print shape',ab_check:'તપાસો|जाँचें|Check',ab_size:'માપ|नाप|Size',ab_save:'સાચવો|सहेजें|Save',
@@ -1184,13 +1188,14 @@ function artHome(){const imp=x=>`<g transform="translate(${x} 198)"><path d="M0-
   <path d="M248 110h76v12h-76z" style="fill:var(--ink)"/><path d="M256 113l5 5 5-5M276 113l5 5 5-5M296 113l5 5 5-5" style="stroke:var(--paper)" stroke-width="1.6"/>
   <path d="M296 30c4-10 22-15 32-6 8 7 6 20-2 27l-15 11c-6 4-13 2-15-4" style="fill:var(--paper)"/><path d="M300 36c6 3 9 9 7 15M308 31c7 3 11 10 8 18M318 30c6 4 8 11 5 18"/>
   <path d="M328 24l48-20M327 52l50-16"/></g>`}
-V.home=()=>{const has=DR&&!DR.practice&&hasContent(DR.d),rec=DS.slice(0,4);
+let HV=false;
+V.home=()=>{const has=DR&&!DR.practice&&hasContent(DR.d),rec=DS.slice(0,4);if(!HV){HV=true;PF.hv=(PF.hv||0)+1;savePF()}const firstBig=(PF.hv||0)<=1&&!PF.practiced&&!DS.length&&!has;
   return`<section class="home"><button class="hnew" data-act="newDesign"><svg class="art" viewBox="0 0 400 236" aria-hidden="true">${artHome()}</svg><span class="t"><b>${t('makeNew')}</b><span class="go">${ic('next')}</span></span><span class="sub">${t('startSub')}</span><ol class="hsteps" aria-hidden="true">${[...STEPS,'reveal'].map((s,i)=>`<li>${ic(STEPIC[s])}<span>${i+1}. ${t('st_'+s)}</span></li>`).join('')}</ol></button>
   <div class="hside">${has?`<button class="hcont" data-act="continue"><canvas id="contcv" aria-hidden="true"></canvas><span><b>${t('cont')}</b><small>${t('st_'+(DR.step||'cloth'))}</small></span><span class="go">${t('contBtn')} ${ic('next')}</span></button>`
-   :!PF.tut?`<div class="hfirst">${ic('book')}<span class="t">${t('firstTime')}</span><button class="btn pri" data-act="practice">${ic('play')} ${t('practice')}</button></div>`:''}
+   :firstBig?`<div class="hfirst big"><div class="ft">${ic('book')}<div><h2>${t('firstQ')}</h2><p>${t('firstSub')}</p></div></div><button class="btn pri big" data-act="practice">${ic('play')} ${t('practice')}</button></div>`:''}
   <div class="hsec hsk"><h2><span>${t('cat_shakil')}</span><button class="lnk" data-go="blocks">${t('seeAll')}</button></h2><div class="hblk">${ENG.DEMO.filter(b=>b.cat==='shakil').slice(0,12).map(b=>`<button data-act="startB" data-v="${b.id}" title="${esc(nm(b))}">${blockCanvas(b.id,180)}<span>${esc(nm(b))}</span></button>`).join('')}</div><p class="note-s">${t('skBy')}</p></div>
   <div class="hsec"><h2><span>${t('recentD')}</span>${DS.length?`<button class="lnk" data-go="designs">${t('seeAll')}</button>`:''}</h2>${rec.length?`<div class="recent">${rec.map(r=>`<button data-act="openD" data-v="${r.id}"><img src="${r.thumb}" alt=""><span>${esc(r.name)}</span></button>`).join('')}</div>`:`<p class="recent none">${t('noneSaved')}</p>`}</div>
-  <div class="hlinks"><button data-go="blocks">${ic('block')}<span>${t('myBlocks')}<small>${t('blocksSub',{n:allBlocks().length})}</small></span></button><button data-go="help">${ic('book')}<span>${t('help')}<small>${t('helpSub')}</small></span></button></div></div></section>`};
+  <div class="hlinks"><button data-go="blocks">${ic('block')}<span>${t('myBlocks')}<small>${t('blocksSub',{n:allBlocks().length})}</small></span></button><button data-go="help">${ic('book')}<span>${t('help')}<small>${t('helpSub')}</small></span></button>${firstBig?'':`<button data-act="practice">${ic('play')}<span>${t('pracShort')}<small>${t('practice')}</small></span></button>`}</div></div></section>`};
 AFTER.home=()=>{paintBlocks();const c=$('#contcv');if(c&&DR){const md={cloth:'plain',print:'plain',fold:'plain',wax:'wax',crack:'wax',colour:'dyed'}[DR.step]||'dyed';ENG.compose(DR.d,c,60000,md,{cracks:true})}};
 
 /* ================= making ================= */
@@ -1548,7 +1553,7 @@ async function doSave(){const name=($('#svn').value||'').trim()||nextName(),col=
   const prev=DS.slice(),i=DS.findIndex(x=>x.id===id);if(i>=0)DS[i]=rec;else DS.unshift(rec);
   if(!saveDS()){DS=prev;await ask(`<h2>${t('saveFail')}</h2>`,[{k:'ok',l:t('ok'),pri:1}]);return}
   if(REC&&REC.blob){const ok=await IDB.set('v:'+id,REC.blob);if(!ok)toast(t('noMic'),'mic')}REC=null;
-  if(DR.practice){PF.tut=true;savePF()}DR=null;saveDraft();UND=[];RED=[];S.hist=[];go('saved',{id},false)}
+  if(DR.practice){PF.tut=true;PF.practiced=true;savePF()}DR=null;saveDraft();UND=[];RED=[];S.hist=[];go('saved',{id},false)}
 V.saved=()=>{const r=DS.find(x=>x.id===S.p.id);return`<section class="page" style="text-align:center"><div style="display:inline-grid;place-items:center;width:5rem;height:5rem;border:4px solid var(--ink);border-radius:50%;margin-bottom:1rem">${big('check')}</div><h1>${t('savedOk')}</h1><p style="font-size:1.3rem;margin:.4rem 0 1.4rem">${esc(r?.name||'')}</p>
  ${r?`<img src="${r.thumb}" alt="" style="max-width:min(34rem,100%);max-height:45vh;display:block;margin:0 auto 1.6rem">`:''}
  <div class="row" style="justify-content:center;gap:1rem"><button class="btn pri big" data-act="newDesign">${ic('plus')} ${t('makeAnother')}</button><button class="btn big" data-go="designs">${ic('stack')} ${t('saved')}</button></div></section>`};
@@ -1711,7 +1716,7 @@ function hand(){let l=$('#tutl');if(!l){l=document.createElement('div');l.id='tu
   l.innerHTML=`<div class="hand ${st.drag?'drag':'tap'}" id="hnd"><svg viewBox="0 0 48 48" style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round"><use href="#i-hand"/></svg></div><div class="tutbar" role="status"><b>${S.tut.i+1}/5</b><span>${t(st.k)}</span><button class="btn flat" data-act="endTut">${t('skip')}</button></div>`;
   requestAnimationFrame(()=>{const e=$(st.sel),h=$('#hnd');if(!e||!h){h&&(h.style.display='none');return}e.scrollIntoView({block:'nearest',behavior:reduced()?'auto':'smooth'});setTimeout(()=>{const r=e.getBoundingClientRect();h.style.left=(r.left+r.width*(st.drag?.3:.5))+'px';h.style.top=(r.top+r.height*.5)+'px'},reduced()?0:250)})}
 function tutDone(i){if(!S.tut||S.tut.i!==i)return;S.tut.i++;const nx=TUT[S.tut.i];
-  setTimeout(()=>{if(!S.tut)return;if(nx){if(S.step!==nx.step){if(nx.step==='crack')setStep('crack');else setStep(nx.step)}else hand()}else{S.tut=null;PF.tut=true;savePF();go('reveal',{},false);toast(t('practiceDone'),'star')}},reduced()?50:700)}
+  setTimeout(()=>{if(!S.tut)return;if(nx){if(S.step!==nx.step){if(nx.step==='crack')setStep('crack');else setStep(nx.step)}else hand()}else{S.tut=null;PF.tut=true;PF.practiced=true;savePF();go('reveal',{},false);toast(t('practiceDone'),'star')}},reduced()?50:700)}
 function startPractice(){const d=newDesign();d.cur.b='sk-5';d.cur.mode='wax';S.tut={i:0};startDesign(d,{practice:true})}
 
 /* ================= actions ================= */
