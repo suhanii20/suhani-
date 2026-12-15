@@ -1,7 +1,7 @@
 # AFTER WAX
 
 A private digital workshop for trying folded and cracked batik on screen before working with real cloth.
-It is a single page, `index.html`, so open it in any browser. Nothing is installed and nothing is sent anywhere.
+It is a single page, `index.html` (a refined second version is in `after-wax-refined.html`, see below), so open it in any browser. Nothing is installed and nothing is sent anywhere.
 
 ## How it works
 
@@ -39,6 +39,25 @@ The interface uses two colours only: rust `#A4441F` on light mint `#E2F2E6`. Guj
 - The interface has not been tested with artisans yet.
 
 The earlier experiment, Batik Fold Lab, is kept in `fold-lab.html`.
+
+## Refined version: `after-wax-refined.html`
+
+This is a separate second file. It does the same work as `index.html`, reorganised to be more compact, with the cloth placed first. `index.html` is unchanged. Both files read the same designs, blocks and photos when they are opened from the same place in the same browser. The refined file only adds some extra fields.
+
+- **Layout**: 56 px top bar, 48 px process strip with seven pictograms on one line (done steps get a tick), and the cloth across about 75% of the width. The tool panel is 320 px and can be folded into a narrow rail. On phones and portrait tablets the panel is a bottom sheet you can raise, and Undo and Next stay within thumb reach.
+- **Viewing the cloth**: zoom in and out, fit to screen, a close-up, and a turned view (only the view turns, never the cloth). You can pan with the hand tool, the Space bar, two fingers or the mouse wheel. When zoomed in, an overview in the corner shows where you are and you can tap it to move. Keys: `+`, `-` and `0`.
+- **Printing**: clear **Print**, **Move** and **Repeat** modes on the cloth. Print shows a see-through block under the pointer and stamps on a tap. It does not stamp on top of another print unless *Prints may overlap* is on. Move picks up a print to drag, turn, resize, duplicate or remove it. Repeat only changes the repeat; single prints stay. More control adds across and down spacing, a row shift, turn patterns, a second colour and border details. Number boxes and +/− buttons appear with More control.
+- **Block library**: All, Favourites, Recent and categories, with a larger preview and the block's size.
+- **Fold**: Fold again, Undo fold and Clear folds; angles only with More control.
+- **Wax**: view the cloth, the wax alone, or both.
+- **Crack**: grouped into *How to open*, *How much to crack* and *What the cracks look like*, each with real previews. *Try another* keeps a row of earlier tries to go back to. A design's crack pattern has its own number, so changing colours or prints never re-rolls it. New designs use a second crack drawing: cracks stop where they meet another crack, gather in places, branch and include hairline cracks. More control adds branching, grouping, hairlines, direction and the pattern number. Designs saved before keep the first drawing, so they look exactly as they did. These cracks are a digital experiment that suggests plausible results. They do not predict real wax.
+- **Variations**: make 3, 6, 9 or 12 versions at once, choosing what changes (cracks, colours, block arrangement, folding, wax, or everything) while everything else stays the same. *Use this* replaces the working design and can be undone. *Keep* saves a new design and never overwrites one. *More like this* makes new versions around the one you pick.
+- **Colour**: dye baths, dye pots, recent and saved colours, colour pairs to try, depth, *Compare colours*, and with More control separate colours for the cloth, block prints, border and cracks.
+- **My designs**: sort by newest, oldest, name or favourites, and switch on larger previews. Compare 2 to 4 designs side by side with one zoom for all of them, plus short labels for what changed (more cracks, different colour, wider spacing and so on). The full table only appears when you ask for it.
+- **Settings**: 18 two-colour screen themes plus high contrast, each shown as a small screen preview with its contrast ratio. Every pair passes WCAG AA for normal text. You can try a theme before using it. The theme never changes cloth or dye colours, and the device's dark mode does not override it. There is also *Spacing and size* (Compact, Comfortable, Large), plus larger text, less movement, spoken guidance and More control.
+- **Save status**: the panel always says whether the draft is kept on this device, saved in My designs, changed since saving, or could not be kept.
+
+Checked in Chromium at 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 390×844 and 360×800, with no console errors. The new Gujarati and Hindi labels are first drafts and need the same review as the rest.
 
 ---
 
