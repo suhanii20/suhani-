@@ -66,11 +66,18 @@ Checked in Chromium at 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 3
 
 Traditional Batik block patterns courtesy of Artisan Shakil Ahmed, Kutch, India. Co-designed by Artisan Shakil Ahmed, Jay Hong, and Suhani Gupta for Craft Systems, RISD Fall 2026. Intended for educational and non-commercial use only. Permission from the artisan and agreement with the student co-designers must be obtained prior to external distribution, reproduction, or commercial application.
 
-## Publishing the website
+## Publishing the website and app
 
-`docs/index.html` is a copy of `after-wax-refined.html`, served as the website. After changing `after-wax-refined.html`, copy it to `docs/index.html` again.
+The website is built into `docs/` by `build-site.py`. After changing `after-wax-refined.html`, run `python3 build-site.py`. It copies the app to `docs/index.html` and adds what makes it an installable app: `manifest.webmanifest` (name, colours, icons), the icons in `docs/icons/`, and `sw.js`, which lets the app open without internet after the first visit. Each build gives `sw.js` a new version, so installed copies update on their next online visit.
 
 - **GitHub Pages**: in the repository's Settings → Pages, choose "Deploy from a branch", pick the branch, choose the `/docs` folder and save. The site appears at `https://suhanii20.github.io/suhani-/`.
 - **Netlify**: import this repository in Netlify. `netlify.toml` tells it to publish the `docs` folder; there is no build step.
+
+**Installing the app** (needs the https site, not the file opened from disk):
+- Android (Chrome): open the site, then menu → *Install app* or *Add to Home screen*.
+- iPhone/iPad (Safari): Share → *Add to Home Screen*.
+- Computer (Chrome or Edge): the install icon at the right of the address bar.
+
+It is not in the App Store or Google Play. That would need developer accounts (Apple charges yearly) and a store review.
 
 Before publishing, get permission from Artisan Shakil Ahmed and agreement from Jay Hong. The blocks and source photos are his textiles, and the app has no real sign-in.

@@ -1,0 +1,35 @@
+{
+  "name": "Wax and Crack: A Batik Experimentation Tool",
+  "short_name": "Wax and Crack",
+  "description": "Try batik on screen: stamp blocks, fold, wax, crack and dye a cloth. Gujarati, Hindi and English.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E2F2E6",
+  "theme_color": "#E2F2E6",
+  "lang": "gu",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
