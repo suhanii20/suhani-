@@ -64,7 +64,7 @@ Checked in Chromium at 1920×1080, 1440×900, 1280×800, 1024×768, 768×1024, 3
 
 ---
 
-Traditional Batik block patterns courtesy of artisan Shakil Bhai, Kutch, India. Co-designed by Shakil Bhai, Jay Hong, and Suhani Gupta for Craft Systems, RISD Fall 2026. Intended for educational and non-commercial use only. Permission from the artisan and agreement with the student co-designers must be obtained prior to external distribution, reproduction, or commercial application.
+Traditional Batik block patterns courtesy of Artisan Shakil Ahmed, Kutch, India. Co-designed by Artisan Shakil Ahmed, Jay Hong, and Suhani Gupta for Craft Systems, RISD Fall 2026. Intended for educational and non-commercial use only. Permission from the artisan and agreement with the student co-designers must be obtained prior to external distribution, reproduction, or commercial application.
 
 ## Publishing the website
 
@@ -73,4 +73,4 @@ Traditional Batik block patterns courtesy of artisan Shakil Bhai, Kutch, India. 
 - **GitHub Pages**: in the repository's Settings → Pages, choose "Deploy from a branch", pick the branch, choose the `/docs` folder and save. The site appears at `https://suhanii20.github.io/suhani-/`.
 - **Netlify**: import this repository in Netlify. `netlify.toml` tells it to publish the `docs` folder; there is no build step.
 
-Before publishing, get permission from Shakil Bhai and agreement from Jay Hong. The blocks and source photos are his textiles, and the app has no real sign-in.
+Before publishing, get permission from Artisan Shakil Ahmed and agreement from Jay Hong. The blocks and source photos are his textiles, and the app has no real sign-in.
