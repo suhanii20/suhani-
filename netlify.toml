@@ -1,0 +1,3 @@
+# Netlify: publish the refined AFTER WAX app from the docs folder (same files GitHub Pages serves).
+[build]
+  publish = "docs"
