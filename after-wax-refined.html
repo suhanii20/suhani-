@@ -223,11 +223,12 @@ svg.ic{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;
 
 .skpair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin:var(--s3) 0}.skpair figure{margin:0;display:grid;gap:var(--s1);justify-items:center}.skpair img,.skpair .bimg{width:100%;max-width:200px;aspect-ratio:1;object-fit:cover;border:var(--bw) solid var(--t3)}.skpair figcaption{font-size:.85rem}
 @media(max-width:900px){
-  .make,.make.pc{grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(9rem,1fr) auto}
+  .make,.make.pc{grid-template-columns:minmax(0,1fr);grid-template-rows:44px auto minmax(0,1fr)}
+  .make>.stage{position:sticky;top:0;z-index:2;min-height:0;border-bottom:var(--bw) solid var(--t3)}
   .steps{padding:0 var(--s1)}.steps .thread{display:none}.step{flex:0 0 auto;padding:0 10px;height:34px}.step .lb{display:none}.step.on .lb{display:inline}
-  .tools{border-left:0;border-top:var(--bw) solid var(--ink);max-height:46dvh;transition:max-height var(--med)}
+  .tools{border-left:0;border-top:var(--bw) solid var(--ink);min-height:0;transition:max-height var(--med)}
   .make.sheet-up .tools{max-height:74dvh}
-  .make.vxon .tools{display:none}.make.vxon{grid-template-rows:44px minmax(9rem,1fr)}
+  .make.vxon .tools{display:none}.make.vxon{grid-template-rows:44px minmax(9rem,1fr)}.make.vxon>.stage{height:auto!important}
   .make.pc .tools{max-height:none}
   .make.pc .say,.make.pc .savest{display:flex}.make.pc .tbody{display:none}.make.pc .bar{flex-direction:row;padding:var(--s1) var(--s2)}.make.pc .bar .lb2{display:inline}.make.pc .rail{display:none}
   .say{padding:var(--s2) var(--s3) var(--s1)}.tbody{padding:0 var(--s3) var(--s3)}.savest{padding:0 var(--s3) var(--s1)}
@@ -450,6 +451,13 @@ textarea.inp{padding:var(--s2) var(--s3);min-height:5rem}
 @keyframes dip{0%,100%{transform:translateY(-6px)}50%{transform:translateY(5px)}}
 html.still *,html.still *::before{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* phone: tighter type */
+@media(max-width:600px){
+  body{line-height:1.3}h1{line-height:1.08}h2{line-height:1.15}h3{line-height:1.2}.note-s{line-height:1.3}.say h2{line-height:1.18}
+  .opt>span,.dye>span,.opt small{line-height:1.12}.hsteps li,.hblk button{line-height:1.1}.hcont b,.hlinks small{line-height:1.2}
+}
+@media(max-width:380px){.top .wm{font-size:1.08rem;margin:0 6px 0 2px}.top .tb{min-width:38px;padding:0 2px}}
+@media(max-width:600px){.thms{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--s2)!important}.thm .ui{height:64px}}
 </style>
 </head>
 <body>
@@ -1211,7 +1219,7 @@ const stageHTML=(sb='')=>`<div class="stage tint" id="stage"><div class="vw"><di
 V.make=()=>`<section class="make ${PF.panel?'':'pc'} ${S.sheet?'sheet-up':''}" id="mk">${stripHTML(S.step)}${stageHTML()}
  <aside class="tools" id="tools"><button class="grab" data-act="sheet" aria-label="${t('panelShow')}"></button><div class="say"><h2 id="sayt"></h2><span id="sayb"></span><button class="pbtn" data-act="panel" aria-label="${t('panelHide')}" title="${t('panelHide')}">${ic('panel')}</button></div><div class="savest" id="savest" role="status" aria-live="polite"></div>
   <div class="tbody" id="tbody"></div><button class="rail" data-act="panel" aria-label="${t('panelShow')}" title="${t('panelShow')}">${ic('panel')}</button><div class="bar" id="bar"></div></aside></section>`;
-AFTER.make=()=>{bindCloth();bindStage();new ResizeObserver(()=>{if(S.screen==='make'){fitCloth();drawStage()}}).observe($('#stage'));fitCloth();tools();if(S.step==='crack')enterCrack();else drawStage()};
+AFTER.make=()=>{bindCloth();bindStage();new ResizeObserver(()=>{if(S.screen==='make'&&isSmall()){fitCloth();drawStage()}}).observe($('#sbar'));new ResizeObserver(()=>{if(S.screen==='make'){fitCloth();drawStage()}}).observe($('#stage'));fitCloth();tools();if(S.step==='crack')enterCrack();else drawStage()};
 
 /* ----- view: zoom, pan, turned view; the cloth itself never changes ----- */
 function applyView(){const cl=$('#cloth');if(!cl)return;const v=S.vw;cl.style.transform=`translate(${v.x}px,${v.y}px) scale(${v.z}) rotate(${v.rot}deg)`;const zp=$('#zp');if(zp)zp.textContent=Math.round(v.z*100)+'%';mmUpdate()}
@@ -1243,7 +1251,10 @@ function bindStage(){const st=$('#stage');if(!st)return;const P=new Map();let g=
   st.addEventListener('pointerup',up,true);st.addEventListener('pointercancel',up,true);
   st.addEventListener('wheel',e=>{if(e.target.closest('.vx'))return;e.preventDefault();const p=rel(e);if(e.ctrlKey||e.metaKey||S.vw.z<=1)setZoom(S.vw.z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)),p[0],p[1]);else{S.vw.x-=e.deltaX;S.vw.y-=e.deltaY;clampView();applyView();hiRes()}},{passive:false});
   st.classList.toggle('panning',!!S.pan)}
-function fitCloth(){const st=$('#stage'),cl=$('#cloth');if(!st||!cl||!DR)return;const r=S.vw.rot%180!==0,sm=isSmall(),pw=st.clientWidth-(sm?20:56),ph=st.clientHeight-(sm?96:120),A0=D().cloth.h/D().cloth.w,A=r?1/A0:A0;
+function fitCloth(){const st=$('#stage'),cl=$('#cloth');if(!st||!cl||!DR)return;const r=S.vw.rot%180!==0,sm=isSmall();
+  const vwE=st.querySelector('.vw'),sb=$('#sbar'),tR=56,bR=sm&&sb&&sb.childElementCount?sb.offsetHeight+16:12;
+  if(sm){const A1=D().cloth.h/D().cloth.w,Ar=r?1/A1:A1,want=Math.round(Math.min(innerHeight*.55,Math.max(170,(st.clientWidth-20)*Ar+tR+bR+8)));if(Math.abs(st.offsetHeight-want)>2)st.style.height=want+'px';vwE.style.top=tR+'px';vwE.style.bottom=bR+'px'}else{st.style.height='';vwE.style.top=vwE.style.bottom=''}
+  const pw=st.clientWidth-(sm?20:56),ph=sm?st.clientHeight-tR-bR-8:st.clientHeight-120,A0=D().cloth.h/D().cloth.w,A=r?1/A0:A0;
   let w=pw,h=pw*A;if(h>ph){h=ph;w=h/A}cl.style.width=Math.max(40,r?h:w)+'px';cl.style.height=Math.max(20,r?w:h)+'px';$('#ov').setAttribute('viewBox',`0 0 1 ${A0}`);$('#ov').setAttribute('preserveAspectRatio','none');clampView();applyView()}
 const MODE={cloth:'plain',print:'plain',fold:'plain',wax:'wax',crack:'wax',colour:'dyed'};
 let drawT=0;
@@ -1468,7 +1479,7 @@ TP.crack=()=>{const d=D(),c=d.crack,a2=c.alg===2,more=PF.more,cv=fn=>mini(crackV
      <div class="two-col"><div>${lbl('fineCr')+sl('cfine',0,2,.05,c.fine??1,t('few'),t('many'))}</div><div>${lbl('cdirK')+sl('cdirK',0,2,.05,c.dirK??0,t('none'),t('strong'))}</div></div>${lbl('cdir')+sl('cdir',0,180,5,c.dir??0,'0°','180°',Math.round(c.dir??0)+'°')}`;
     h+=`${lbl('seed')}<div class="row"><input class="inp" type="number" id="seedIn" value="${cseed(d)}" style="max-width:10rem;min-height:40px" aria-label="${t('seed')}"></div></div>`}
   return h+`<p class="note-s" style="margin-top:var(--s4)">${t('crackNote')}</p>`};
-SB.crack=()=>`<button class="btn" data-act="tryAnother" ${D().crack.kept?'disabled':''}>${ic('shuffle')} ${t('tryAnother')}</button><button class="btn ${D().crack.kept?'':'pri'}" data-act="keep" aria-pressed="${D().crack.kept}">${ic(D().crack.kept?'check':'star')} ${D().crack.kept?t('kept'):t('keepThis')}</button><button class="btn" data-act="vxOpen" data-v="crack">${ic('grid')} ${t('variations')}</button>`;
+SB.crack=()=>innerWidth<600?'':`<button class="btn" data-act="tryAnother" ${D().crack.kept?'disabled':''}>${ic('shuffle')} ${t('tryAnother')}</button><button class="btn ${D().crack.kept?'':'pri'}" data-act="keep" aria-pressed="${D().crack.kept}">${ic(D().crack.kept?'check':'star')} ${D().crack.kept?t('kept'):t('keepThis')}</button><button class="btn" data-act="vxOpen" data-v="crack">${ic('grid')} ${t('variations')}</button>`;
 
 /* colour */
 const dyeName=c=>{const f=DYES.find(x=>x[0]===c);return f?t(f[1]):c==='#2b2a2f'?t('c_black'):''};
@@ -1672,7 +1683,7 @@ V.help=()=>`<section class="page"><div class="phead"><h1>${t('help')}</h1><butto
 AFTER.help=()=>{D()||(DR=DR);if(!D()){FDEMO.length=0;const c=$('canvas.fdemo');if(c){const A=1,geo=ENG.computeFolds(foldPreset('quarters',1),A,null,0);FDEMO.push({c,A,geo});animDemos()}}else foldDemos()};
 function animDemos(){cancelAnimationFrame(fdT);const T0=performance.now(),ink=getComputedStyle(document.body).color;const fr=now=>{for(const f of FDEMO){if(!f.c.isConnected)continue;const g=f.c.getContext('2d'),W=f.c.width,n=f.geo.folds.length,tt=reduced()?n:Math.min(n,((now-T0)/750)%(n+1.4)),sc=W*.86;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);g.setTransform(sc,0,0,sc,W*.07,W*.07);g.lineWidth=2.5/sc;g.strokeStyle=ink;for(const p of ENG.piecesAt(f.geo,1,tt)){g.beginPath();p.poly.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=p.back?mixHex(INK(),PAPER(),.2):PAPER();g.fill();g.stroke()}}if(FDEMO.some(f=>f.c.isConnected)&&!reduced())fdT=requestAnimationFrame(fr)};fdT=requestAnimationFrame(fr)}
 const seg2=(act,cur,items)=>`<div class="seg">${items.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
-const thmCard=([id,b,c,n])=>`<button class="thm" data-act="thTry" data-v="${id}" aria-pressed="${(S.thPrev?S.thTry:PF.theme)===id}" style="--tb:${b};--tc:${c}"><span class="ui" aria-hidden="true"><span class="tbar">AW<u></u></span><span class="tstrip">${[0,1,2,3,4,5,6].map(i=>`<i class="${i===2?'on':''}"></i>`).join('')}</span><span class="tcl"><b></b></span><span class="tpn"><i></i><i></i><i style="width:60%"></i><s></s></span></span><span class="nm"><span>${thName(id)}</span><span class="cr" title="${t('contrast')}">${contrast(b,c).toFixed(1)}:1</span></span></button>`;
+const thmCard=([id,b,c,n])=>`<button class="thm" data-act="thTry" data-v="${id}" aria-pressed="${(S.thPrev?S.thTry:PF.theme)===id}" style="--tb:${b};--tc:${c}"><span class="ui" aria-hidden="true"><span class="tbar">AW<u></u></span><span class="tstrip">${[0,1,2,3,4,5,6].map(i=>`<i class="${i===2?'on':''}"></i>`).join('')}</span><span class="tcl"><b></b></span><span class="tpn"><i></i><i></i><i style="width:60%"></i><s></s></span></span><span class="nm"><span>${thName(id)}</span></span></button>`;
 V.settings=()=>`<section class="page"><div class="phead"><h1>${t('settings')}</h1></div><div class="sets">
  <section class="wide"><h2>${ic('swatch')} ${t('s_theme')}</h2><p class="note-s" style="margin:-6px 0 var(--s3)">${t('themeNote')}</p>
   ${S.thPrev?`<div class="prevbar" role="status"><span>${t('previewing',{name:thName(S.thTry)})}</span><button class="btn pri" data-act="thApply">${ic('check')} ${t('apply')}</button><button class="btn" data-act="thCancel">${t('cancel')}</button></div>`:''}
