@@ -7,13 +7,13 @@
 <meta name="claude:search" content="AFTER WAX (refined) is a private, device-only batik workshop in Gujarati, Hindi and English: choose a cloth, stamp wooden printing blocks, fold, dip or paint wax, open the cloth to crack the wax, dye, compare variations and save designs. Canvas-first creative tool with a compact panel, zoom and pan, 18 two-colour interface themes and density settings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Mukta+Vaani:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Tiro+Gujarati&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
 /* AFTER WAX, refined.
    VOICE: a published creative tool for an expert maker; calm, exact, tactile, never childish.
    IDEA: the cloth is the work surface; every tool sits around it like objects on a workshop table.
    COLOUR: one two-colour interface theme at a time (ink on paper). Textile, dye and photo colours are separate from the theme.
-   TYPE: Mukta Vaani (Gujarati, Latin) and Mukta (Devanagari) for the interface; Instrument Serif only for the wordmark.
+   TYPE: Tiro Gujarati (Gujarati, Latin) and Tiro Devanagari Hindi (Devanagari) for the interface; Instrument Serif only for the wordmark.
    LAYOUT: 56px bar, 48px process strip, cloth takes the rest; a 320px tool panel that folds away. */
 
 /* ---------- tokens ---------- */
@@ -27,11 +27,11 @@
   --tap:44px;--ic:20px;--nav:56px;--strip:48px;--bar:52px;--panel:320px;
   --fast:120ms;--med:180ms;
   --fw:"Instrument Serif",Georgia,serif;
-  --f:"Mukta Vaani","Noto Sans Gujarati","Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  --f:"Tiro Gujarati","Tiro Devanagari Hindi","Noto Serif Gujarati","Noto Serif Devanagari",Georgia,serif;
   --fs-title:clamp(1.6rem,2.6vw,2.05rem);--fs-h:1.2rem;--fs-say:1.06rem;--fs-ui:.95rem;--fs-s:.82rem}
 /* the viewer's own light or dark theme never overrides the chosen interface theme */
 :root,:root[data-theme=dark],:root[data-theme=light]{--ink:var(--b);--paper:var(--c);color-scheme:light}
-html[lang=hi]:not([style*="--f:"]){--f:"Mukta","Noto Sans Devanagari","Mukta Vaani",system-ui,sans-serif}
+html[lang=hi]{--f:"Tiro Devanagari Hindi","Tiro Gujarati","Noto Serif Devanagari",Georgia,serif}
 html{font-size:16px}
 html[data-density=compact]{font-size:15px;--s3:10px;--s4:12px;--s5:18px;--s6:24px;--panel:296px;--nav:52px;--strip:44px;--bar:48px}
 html[data-density=large]{font-size:18px;--s4:18px;--s5:28px;--panel:360px;--nav:60px;--strip:56px;--bar:56px;--ic:22px}
@@ -280,7 +280,7 @@ svg.ic{width:var(--ic);height:var(--ic);flex:none;fill:none;stroke:currentColor;
 .lbtn{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4);width:100%;padding:var(--s3) var(--s2);border:0;border-bottom:var(--bw) solid var(--ink);background:transparent;color:var(--ink);text-align:left}
 .lbtn:hover,.lbtn:focus-visible{background:var(--t2)}
 .lbtn .n{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500;line-height:1.3}
-.lbtn .s{font-size:var(--fs-ui);font-family:"Mukta",sans-serif}
+.lbtn .s{font-size:var(--fs-ui);font-family:"Tiro Devanagari Hindi",serif}
 @media(max-width:760px){.langs{grid-template-columns:1fr}.langs .ill{max-width:240px}}
 /* sign in */
 .signin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:calc(100dvh - var(--nav))}
@@ -409,12 +409,6 @@ textarea.inp{padding:var(--s2) var(--s3);min-height:5rem}
 .sets h2 .ic{width:18px;height:18px}
 .sets .wide{grid-column:1/-1}
 .gpair{display:flex;gap:6px;align-items:center;justify-content:center;width:100%}.gpair>*{flex:1 1 0;min-width:0;width:auto;max-width:50%;height:auto}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:var(--s2)}
-.fgrid.wmg{grid-template-columns:repeat(auto-fill,minmax(12rem,1fr))}
-.fopt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:var(--bw) solid var(--t3);border-radius:var(--r);background:none;color:var(--ink);padding:var(--s3)}
-.fopt:hover{background:var(--t1)}.fopt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--t1)}
-.fopt .fn{font-weight:600;font-size:1rem;margin-bottom:2px}.fopt .fs{font-size:.95rem;line-height:1.35}.fopt small{font-size:.72rem;opacity:.8;margin-top:4px;font-family:system-ui,sans-serif}
-.fopt .wmx{font-size:1.9rem;line-height:1.1;letter-spacing:.02em}
 /* theme previews: each card is a small interface in that theme */
 .thms{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:var(--s3)}
 .thm{display:flex;flex-direction:column;gap:6px;border:var(--bw) solid transparent;border-radius:var(--r);background:none;padding:4px;color:var(--ink);text-align:left;font-size:.76rem;font-weight:500}
@@ -1094,13 +1088,6 @@ function ask(html,buttons){return new Promise(res=>{dlgRes=res;$('#dlg').innerHT
 function closeDlg(v){$('#dlg').innerHTML='';const r=dlgRes;dlgRes=null;r&&r(v)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dlg]');if(b){closeDlg(b.dataset.dlg)}else if(e.target.classList.contains('dlg'))closeDlg(null)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&dlgRes)closeDlg(null)});
-const FONTS=[{"id": "mukta", "name": "Mukta (current)", "la": "", "gu": "Mukta Vaani", "hi": "Mukta"}, {"id": "hind", "name": "Hind", "la": "", "gu": "Hind Vadodara", "hi": "Hind"}, {"id": "noto", "name": "Noto Sans", "la": "", "gu": "Noto Sans Gujarati", "hi": "Noto Sans Devanagari"}, {"id": "anek", "name": "Anek", "la": "", "gu": "Anek Gujarati", "hi": "Anek Devanagari"}, {"id": "baloo", "name": "Baloo", "la": "", "gu": "Baloo Bhai 2", "hi": "Baloo 2"}, {"id": "notoserif", "name": "Noto Serif", "la": "", "gu": "Noto Serif Gujarati", "hi": "Noto Serif Devanagari"}, {"id": "rasa", "name": "Rasa and Martel", "la": "", "gu": "Rasa", "hi": "Martel"}, {"id": "tiro", "name": "Tiro", "la": "", "gu": "Tiro Gujarati", "hi": "Tiro Devanagari Hindi"}, {"id": "dm", "name": "DM Sans with Mukta", "la": "DM Sans", "gu": "Mukta Vaani", "hi": "Mukta"}, {"id": "work", "name": "Work Sans with Hind", "la": "Work Sans", "gu": "Hind Vadodara", "hi": "Hind"}, {"id": "plex", "name": "IBM Plex Sans with Noto", "la": "IBM Plex Sans", "gu": "Noto Sans Gujarati", "hi": "Noto Sans Devanagari"}, {"id": "figtree", "name": "Figtree with Anek", "la": "Figtree", "gu": "Anek Gujarati", "hi": "Anek Devanagari"}, {"id": "source", "name": "Source Serif with Noto Serif", "la": "Source Serif 4", "gu": "Noto Serif Gujarati", "hi": "Noto Serif Devanagari"}, {"id": "lora", "name": "Lora with Rasa", "la": "Lora", "gu": "Rasa", "hi": "Martel"}],WMF=["Instrument Serif", "Playfair Display", "Cormorant Garamond", "DM Serif Display", "Fraunces", "Libre Caslon Display", "Bodoni Moda", "Young Serif", "Gloock", "Rozha One", "Abril Fatface", "Italiana"],FONTURL="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anek+Devanagari:wght@400;500;600;700&family=Anek+Gujarati:wght@400;500;600;700&family=Baloo+2:wght@400;500;600;700&family=Baloo+Bhai+2:wght@400;500;600;700&family=Bodoni+Moda:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&family=Fraunces:wght@400;600;700&family=Gloock&family=Hind:wght@400;500;600;700&family=Hind+Vadodara:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif&family=Italiana&family=Libre+Caslon+Display&family=Lora:wght@400;600;700&family=Martel:wght@400;600;700&family=Mukta:wght@400;500;600;700&family=Mukta+Vaani:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Rasa:wght@400;600;700&family=Rozha+One&family=Source+Serif+4:wght@400;600;700&family=Tiro+Devanagari+Hindi&family=Tiro+Gujarati&family=Work+Sans:wght@400;500;600;700&family=Young+Serif&display=swap";
-function fontStack(f){return[f.la,f.gu,f.hi].filter(Boolean).map(x=>`"${x}"`).join(',')+',"Noto Sans Gujarati","Noto Sans Devanagari",system-ui,sans-serif'}
-let FONTL=false;function loadFonts(){if(FONTL)return;FONTL=true;const l=document.createElement('link');l.rel='stylesheet';l.href=FONTURL;document.head.appendChild(l)}
-function applyFont(){const h=document.documentElement,f=FONTS.find(x=>x.id===PF.font);if(f&&f.id!=='mukta'){loadFonts();h.style.setProperty('--f',fontStack(f))}else h.style.removeProperty('--f');if(PF.wfont&&PF.wfont!=='Instrument Serif'){loadFonts();h.style.setProperty('--fw',`"${PF.wfont}",Georgia,serif`)}else h.style.removeProperty('--fw')}
-function fontPickHTML(){loadFonts();const cur=PF.font||'mukta',wc=PF.wfont||'Instrument Serif';return`<section class="wide fpick"><h2>Fonts: pick one of each</h2><p class="note-s" style="margin:-6px 0 var(--s3)">Temporary. Tap to try a font on the whole app. Once you choose, the other options will be removed.</p>
-<h3 class="lbl">Interface (Gujarati, Hindi and English)</h3><div class="fgrid">${FONTS.map((f,i)=>`<button class="fopt" data-act="fontPick" data-v="${f.id}" aria-pressed="${cur===f.id}" style='font-family:${fontStack(f)}'><span class="fn">${i+1}. ${f.name}</span><span class="fs">બ્લોક છાપો, મીણ લગાવો</span><span class="fs">ब्लॉक छापें, मोम लगाएँ</span><span class="fs">Print the block, then wax</span><small>${[f.la,f.gu,f.hi].filter(Boolean).join(' · ')}</small></button>`).join('')}</div>
-<h3 class="lbl" style="margin-top:var(--s4)">Wordmark</h3><div class="fgrid wmg">${WMF.map((w,i)=>`<button class="fopt" data-act="wfontPick" data-v="${w}" aria-pressed="${wc===w}"><span class="wmx" style='font-family:"${w}",Georgia,serif'>AFTER WAX</span><small>${String.fromCharCode(65+i)}. ${w}${i?'':' (current)'}</small></button>`).join('')}</div></section>`}
 
 /* ================= illustrations ================= */
 // Cloth opening to reveal cracks (sign-in and language screens). Uses cream strokes on blue.
@@ -1686,7 +1673,6 @@ function animDemos(){cancelAnimationFrame(fdT);const T0=performance.now(),ink=ge
 const seg2=(act,cur,items)=>`<div class="seg">${items.map(([v,l])=>`<button data-act="${act}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
 const thmCard=([id,b,c,n])=>`<button class="thm" data-act="thTry" data-v="${id}" aria-pressed="${(S.thPrev?S.thTry:PF.theme)===id}" style="--tb:${b};--tc:${c}"><span class="ui" aria-hidden="true"><span class="tbar">AW<u></u></span><span class="tstrip">${[0,1,2,3,4,5,6].map(i=>`<i class="${i===2?'on':''}"></i>`).join('')}</span><span class="tcl"><b></b></span><span class="tpn"><i></i><i></i><i style="width:60%"></i><s></s></span></span><span class="nm"><span lang="en">${n}</span><span class="cr" title="${t('contrast')}">${contrast(b,c).toFixed(1)}:1</span></span></button>`;
 V.settings=()=>`<section class="page"><div class="phead"><h1>${t('settings')}</h1></div><div class="sets">
- ${fontPickHTML()}
  <section class="wide"><h2>${ic('swatch')} ${t('s_theme')}</h2><p class="note-s" style="margin:-6px 0 var(--s3)">${t('themeNote')}</p>
   ${S.thPrev?`<div class="prevbar" role="status"><span>${t('previewing',{name:theme(S.thTry)[3]})}</span><button class="btn pri" data-act="thApply">${ic('check')} ${t('apply')}</button><button class="btn" data-act="thCancel">${t('cancel')}</button></div>`:''}
   <div class="thms">${THEMES.map(thmCard).join('')}</div></section>
@@ -1826,7 +1812,6 @@ const ACT={
  renameS:async()=>{const s=SM.find(x=>x.id===S.p.id);const a=await ask(`<h2>${t('rename')}</h2><div class="field"><input class="inp" id="rnn" value="${esc(s.name)}" aria-label="${t('name')}"></div>`,[{k:'ok',l:t('save'),pri:1},{k:'x',l:t('close')}]);if(a==='ok'&&LAST_IN.trim()){s.name=LAST_IN.trim();LS.set('aw.samples',SM);render()}},
  delS:async()=>{const s=SM.find(x=>x.id===S.p.id);const a=await ask(`<h2>${t('delQ',{name:s.name})}</h2><p>${t('delForeverSub')}</p>`,[{k:'no',l:t('keepIt'),pri:1,big:1},{sep:1},{k:'yes',l:t('yesDel'),ic:'trash'}]);if(a==='yes'){SM=SM.filter(x=>x.id!==s.id);LS.set('aw.samples',SM);IDB.del('p:'+s.id);S.dtab='samples';go('designs',{},false)}},
  bcat:e=>{S.bcat=e.dataset.v;render()},favB:e=>{const id=e.dataset.v;PF.favB=PF.favB.includes(id)?PF.favB.filter(x=>x!==id):[...PF.favB,id];savePF();render()},
- fontPick:e=>{PF.font=e.dataset.v;savePF();applyFont();render()},wfontPick:e=>{PF.wfont=e.dataset.v;savePF();applyFont();render()},
  startB:e=>{const n=newDesign();n.cur.b=e.dataset.v;startDesign(n,{step:'print'})},
  openB:async e=>{const b=blockById(e.dataset.v);const a=await ask(`<h2>${esc(nm(b))}</h2><p>${b.w} × ${b.h} cm${b.user?'':' · '+(b.src?t('skShort'):t('demo'))}</p>${b.src?`<div class="skpair"><figure>${blockCanvas(b.id,200)}<figcaption>${t('skMotif')}</figcaption></figure><figure><img src="${b.src}" alt="${esc(t('skOrig')+': '+nm(b))}"><figcaption>${t('skOrig')}</figcaption></figure></div><p class="note-s">${t('skNote')}${b.guess?' '+t('skGuess'):''}</p>`:`<div style="display:grid;place-items:center;margin:1rem 0">${blockCanvas(b.id,200)}</div>`}`,[{k:'use',l:t('useBlock'),pri:1,big:1,ic:'press'},...(b.user?[{sep:1},{k:'del',l:t('del'),ic:'trash'}]:[]),{k:'x',l:t('close')}]);
    if(a==='use'){const d=DR&&!DR.practice?DR.d:null;if(d){d.cur.b=b.id;saveDraft();go('make');setStep('print')}else{const n=newDesign();n.cur.b=b.id;startDesign(n,{step:'print'})}}
@@ -1893,7 +1878,7 @@ addEventListener('keyup',e=>{if(e.key===' '&&SPACE){SPACE=false;$('#stage')?.cla
 function offline(on,demo){const b=$('#offbar');b.innerHTML=on?`<div class="offline" role="status">${ic('offline')}<span style="flex:1">${t('offline')}</span>${demo?`<button class="btn" data-act="offClose">${t('close')}</button>`:''}</div>`:''}
 ACT.offClose=()=>offline(false);
 addEventListener('offline',()=>offline(true));addEventListener('online',()=>offline(false));
-function applyPF(){const h=document.documentElement;h.classList.toggle('big',!!PF.big);h.classList.toggle('still',!!PF.still);h.dataset.density=PF.density||'comfortable';applyFont();applyTheme(S.thPrev?S.thTry:PF.theme)}
+function applyPF(){const h=document.documentElement;h.classList.toggle('big',!!PF.big);h.classList.toggle('still',!!PF.still);h.dataset.density=PF.density||'comfortable';applyTheme(S.thPrev?S.thTry:PF.theme)}
 addEventListener('beforeunload',()=>{if(DR)saveDraft()});
 addEventListener('resize',()=>hand());
 
