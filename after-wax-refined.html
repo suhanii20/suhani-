@@ -1139,7 +1139,7 @@ function render(){document.documentElement.lang=LANG;document.title='AFTER WAX';
 function topHTML(){if(S.screen==='lang')return'';const app=S.screen!=='signin',
   cur=k=>S.screen===k||(k==='designs'&&['design','compare','sample','saved'].includes(S.screen))||(k==='blocks'&&S.screen==='addblock')?'aria-current="page"':'',
   nb=(k,i,l)=>`<button class="tb" data-go="${k}" ${cur(k)} title="${t(l)}">${ic(i)}<span class="lb">${t(l)}</span></button>`;
-  return`<header class="top ${app?'app':''}"><span class="wm">AFTER WAX</span><span class="priv" title="${t('devOnlyBody')}">${ic('dev')}<span class="lb">${t('devOnly')}</span></span><span class="grow"></span>
+  return`<header class="top ${app?'app':''}"><span class="wm">AFTER WAX</span><span class="grow"></span>
   ${app?nb('home','home','home')+nb('designs','stack','myDesigns')+nb('blocks','block','myBlocks')+'<span class="sep"></span>':''}<button class="tb" data-go="lang" aria-label="${t('s_lang')}" title="${t('s_lang')}"><span lang="${LANG}" class="lfull">${LNAME[LANG]}</span><span lang="${LANG}" class="lshort" aria-hidden="true">${{gu:'ગુ',hi:'हि',en:'En'}[LANG]}</span></button>${app?nb('help','book','help')+nb('settings','gear','settings'):''}</header>`}
 const inMaking=()=>['make','reveal'].includes(S.screen);
 async function guard(fn){if(inMaking()&&DR&&DR.dirty&&!DR.practice){const r=await ask(`<h2>${t('leaveQ')}</h2><p>${t('leaveSub')}</p>`,[{k:'keep',l:t('keepMine'),ic:'stack',pri:1,big:1},{k:'go',l:t('leaveNo'),ic:'home'},{sep:1},{k:'stay',l:t('contMaking'),ic:'press'}]);
