@@ -40,7 +40,7 @@ The interface uses two colours only: rust `#A4441F` on light mint `#E2F2E6`. Guj
 
 The earlier experiment, Batik Fold Lab, is kept in `fold-lab.html`.
 
-## Refined version: `after-wax-refined.html`
+## Refined version: `after-wax-refined.html` (Wax and Crack: A Batik Experimentation Tool)
 
 This is a separate second file. It does the same work as `index.html`, reorganised to be more compact, with the cloth placed first. `index.html` is unchanged. Both files read the same designs, blocks and photos when they are opened from the same place in the same browser. The refined file only adds some extra fields.
 
